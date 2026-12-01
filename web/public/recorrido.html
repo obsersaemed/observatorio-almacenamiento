@@ -29,30 +29,45 @@ abbr{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
 .prog{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
 /* Portada */
 .hero{background:var(--brand);color:var(--on-brand);position:relative;overflow:hidden}
-.hero .gut{max-width:1480px;margin:0 auto;display:grid;gap:36px;padding-block:clamp(40px,6vw,80px) clamp(36px,5vw,64px);position:relative}
-@media(min-width:1000px){.hero .gut{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}}
+/* Ocupa exactamente la primera pantalla (100svh menos la barra) y escala con el alto */
+.hero .gut{max-width:1480px;margin:0 auto;display:grid;gap:clamp(18px,3.6svh,36px);align-content:center;min-height:calc(100svh - 56px);padding-block:clamp(20px,5svh,64px);position:relative}
+@media(min-width:1000px){.hero .gut{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;column-gap:clamp(32px,4vw,64px)}}
 .hero .map{position:absolute;right:-4%;top:-10%;height:120%;aspect-ratio:781/1040;pointer-events:none}
 .hero .map img{width:100%;height:100%;filter:invert(1);opacity:.08}
-.hero h1{font-size:clamp(38px,5.4vw,72px);max-width:14ch}
-.hero .sub{font-size:19px;max-width:44ch;opacity:.9;margin:18px 0 0}
-.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:32px;background:rgba(255,255,255,.22);border-block:1px solid rgba(255,255,255,.22)}
-.kpis div{background:var(--brand);padding:14px 16px 14px 0}
-.kpis strong{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(28px,3.2vw,40px);white-space:nowrap;line-height:1.1}
+.hero h1{font-size:clamp(32px,min(5.4vw,7.6svh),72px);max-width:14ch}
+.hero .sub{font-size:clamp(16px,2.4svh,19px);max-width:44ch;opacity:.9;margin:clamp(10px,2svh,18px) 0 0}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:clamp(14px,3.4svh,32px);background:rgba(255,255,255,.22);border-block:1px solid rgba(255,255,255,.22)}
+.kpis div{background:var(--brand);padding:clamp(7px,1.6svh,14px) 16px clamp(7px,1.6svh,14px) 0}
+.kpis strong{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(24px,min(3.2vw,4.4svh),40px);white-space:nowrap;line-height:1.1}
 .kpis strong.a{color:var(--acc)}
-.kpis span{font-size:15px;opacity:.85}
-.act{font-size:14px;opacity:.75;margin-top:16px}
-.plan-r{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:clamp(18px,2.4vw,28px)}
+.kpis span{font-size:clamp(13px,1.9svh,15px);opacity:.85}
+.act{font-size:14px;opacity:.75;margin:clamp(8px,1.8svh,16px) 0 0}
+.plan-r{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:clamp(14px,2.6svh,28px) clamp(14px,2.4vw,28px)}
 .plan-r h2{font-size:15px;font-weight:700;letter-spacing:0;opacity:.8;font-family:var(--text)}
-.plan-r ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;counter-reset:c}
-.plan-r button{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;background:rgba(255,255,255,.06);border:1px solid transparent;border-radius:14px;padding:10px 14px 10px 10px;cursor:pointer;transition:background .2s,border-color .2s}
+.plan-r ol{list-style:none;margin:clamp(8px,1.6svh,14px) 0 0;padding:0;display:grid;gap:clamp(4px,1svh,8px);counter-reset:c}
+.plan-r button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;background:rgba(255,255,255,.06);border:1px solid transparent;border-radius:14px;padding:clamp(5px,1.05svh,10px) 14px clamp(5px,1.05svh,10px) 10px;cursor:pointer;transition:background .2s,border-color .2s}
 .plan-r button:hover{background:rgba(255,255,255,.14);border-color:var(--acc)}
-.plan-r i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--on-acc);font-family:var(--disp);font-weight:800;font-size:18px}
-.plan-r b{display:block;font-family:var(--disp);font-size:18px;line-height:1.2}
-.plan-r small{font-size:14px;opacity:.8}
+.plan-r i{font-style:normal;width:clamp(34px,5.4svh,44px);height:clamp(34px,5.4svh,44px);border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--on-acc);font-family:var(--disp);font-weight:800;font-size:clamp(15px,2.2svh,18px)}
+.plan-r b{display:block;font-family:var(--disp);font-size:clamp(16px,2.3svh,18px);line-height:1.2}
+.plan-r small{font-size:clamp(13px,1.8svh,14px);opacity:.8}
 .plan-r em{font-style:normal;font-size:20px;opacity:.6}
+/* Celular: el plan se vuelve una rejilla de 2 columnas para que la portada quepa */
+@media(max-width:640px){
+  .plan-r{padding:12px;border-radius:18px}
+  .plan-r h2{font-size:14px}
+  .plan-r ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .plan-r button{gap:8px;padding:6px 8px 6px 6px;border-radius:12px;grid-template-columns:auto minmax(0,1fr)}
+  .plan-r i{width:28px;height:28px;font-size:14px}
+  .plan-r b{font-size:15px}
+  .plan-r small,.plan-r em{display:none}
+  .hero .sub{font-size:16px}
+  .kpis span{font-size:13px;line-height:1.3;display:block}
+}
 /* Estructura con stepper */
-.shell{max-width:1320px;margin:0 auto;display:grid;gap:clamp(16px,2vw,28px);padding-block:28px 40px}
-.stepper{position:sticky;z-index:15;align-self:start}
+.shell{position:relative}
+/* El stepper flota sobre las bandas (alto 0): no empuja el contenido */
+.stepper-w{position:sticky;top:64px;height:0;z-index:15;display:flex;justify-content:center;padding-inline:16px}
+.stepper{position:relative}
 .stepper ol{list-style:none;margin:0;padding:0}
 .pasos{position:relative}
 .stepper .st{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:8px 6px;border-radius:14px;cursor:pointer;position:relative;z-index:1;transition:background .25s}
@@ -67,7 +82,7 @@ abbr{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
 .stepper .lleno{background:var(--acc);transform-origin:50% 0;transform:scaleY(0)}
 .stepper .actual{display:none}
 /* Stepper compacto: solo números, arriba */
-.stepper{top:64px;justify-self:center;width:min(100%,520px);padding:8px 18px 8px 10px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;box-shadow:0 6px 20px rgba(30,27,75,.08);display:flex;align-items:center;gap:16px}
+.stepper{color:var(--ink);width:min(100%,520px);height:48px;padding:8px 18px 8px 10px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;box-shadow:0 6px 20px rgba(30,27,75,.08);display:flex;align-items:center;gap:16px}
 .pasos{flex:1}
   .stepper ol{display:flex;justify-content:space-between}
   .stepper .st{grid-template-columns:32px;padding:0;background:none!important}
@@ -78,15 +93,26 @@ abbr{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
   .stepper .actual{display:block;font-family:var(--disp);font-weight:800;font-size:15px;line-height:1.2;white-space:nowrap}
 @media(max-width:600px){.stepper{gap:10px;padding:6px 14px 6px 8px}.stepper .actual{font-size:13px}.stepper .st i{width:28px;height:28px;font-size:13px}.stepper .st{grid-template-columns:28px}.stepper .riel,.stepper .lleno{left:14px;right:14px}}
 /* Capítulos */
-main{display:grid;gap:clamp(16px,2vw,24px)}
-.ch{border-radius:28px;padding:clamp(22px,3.4vw,48px);scroll-margin-top:var(--off-top,72px)}
+main{display:block}
+/* Cada capítulo es una banda a todo el ancho con su propio color; el contenido se centra a 1240 px */
+.ch{--pin-x:max(4vw,16px,env(safe-area-inset-left,0px),calc((100% - 1240px)/2));position:relative;padding:clamp(88px,12svh,124px) var(--pin-x) clamp(52px,8svh,88px);scroll-margin-top:56px}
+.ch:not(.fin){display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 56px)}
+.fin{min-height:calc(100svh - 56px);align-content:center}
+.ch + .ch{border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+/* Con GSAP las bandas se vuelven transparentes y es la página la que «se pinta» del color de cada capítulo */
+.pinta body{transition:none}
+.pinta .ch{background:transparent!important;box-shadow:none;color:inherit;border-top-color:transparent}
+.proto{font-size:14px;opacity:.75;margin:0;padding:16px max(4vw,16px,calc((100% - 1240px)/2)) 24px}
 .p-day{background:var(--day)}
 .p-light{background:var(--card)}
 .p-dark{background:var(--brand);color:var(--on-brand)}
 .p-paper{background:#fff;box-shadow:inset 0 0 0 2px var(--line)}
 .p-acc{background:var(--acc);color:var(--on-acc)}
-.kick{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
-.kick i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:currentColor}
+/* Apertura de capítulo: número, nombre y una línea que se dibuja con el scroll */
+.kick{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.kick .kl{flex:1;height:2px;background:currentColor;opacity:.28;transform-origin:0 50%;margin-left:4px}
+.kick i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:currentColor;font-size:15px}
+@media(max-width:480px){.kick{white-space:normal;font-size:13px}}
 .kick i span{color:var(--day);mix-blend-mode:normal}
 .p-dark .kick i span{color:var(--brand)}.p-light .kick i span{color:var(--card)}.p-paper .kick i span{color:#fff}.p-acc .kick i span{color:var(--acc)}
 .ch h2{font-size:clamp(28px,3.4vw,44px);max-width:26ch;margin-top:12px}
@@ -161,6 +187,13 @@ main{display:grid;gap:clamp(16px,2vw,24px)}
 .tec dt{font-size:13px;opacity:.75}
 .tec dd{margin:0;font-weight:700}
 .tec dd.w{grid-column:1/-1}
+/* Pantallas bajas de escritorio: la escena del mapa se compacta para que el pin quepa entera */
+@media(min-width:900px) and (max-height:820px){
+  .anios-w{padding:12px 16px}.anio{font-size:40px}.anios{margin-top:8px}.ley{margin-top:8px}
+  .tec{padding:12px 16px;margin-top:10px}.tec h3{font-size:19px}.tec .est{margin-top:4px}
+  .tec dl{gap:4px 18px;margin-top:8px;line-height:1.35}
+  #donde .split .nota{margin-top:8px}
+}
 /* 3 · Datos técnicos */
 .g3{display:grid;gap:40px;margin-top:28px}
 @media(min-width:900px){.g3{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
@@ -248,8 +281,8 @@ main{display:grid;gap:clamp(16px,2vw,24px)}
   <nav class="plan-r" aria-label="El recorrido"><h2>El recorrido · 6 pasos</h2><ol id="planr"></ol></nav>
 </div></section>
 
-<div class="shell gut">
-<nav class="stepper" id="stepper" aria-label="Capítulos"><div class="pasos"><div class="riel"></div><div class="lleno" id="lleno"></div><ol id="steps"></ol></div><div class="actual" id="actual" aria-live="polite"></div></nav>
+<div class="shell">
+<div class="stepper-w"><nav class="stepper" id="stepper" aria-label="Capítulos"><div class="pasos"><div class="riel"></div><div class="lleno" id="lleno"></div><ol id="steps"></ol></div><div class="actual" id="actual" aria-live="polite"></div></nav></div>
 <main>
 
 <section class="ch p-day" id="avance">
@@ -317,7 +350,7 @@ main{display:grid;gap:clamp(16px,2vw,24px)}
   <div class="kick"><i><span>5</span></i>Almacenamiento en movimiento</div>
   <h2>Las baterías de los vehículos eléctricos suman unas 140 veces más energía</h2>
   <div class="vgrid">
-    <div><div class="vbig">45.346</div><p style="font-size:19px;margin:10px 0 0">vehículos eléctricos vendidos entre 2024 y 2026. El 67,5 % lleva baterías <abbr title="Litio ferrofosfato">LFP</abbr>.</p></div>
+    <div><div class="vbig">45.346</div><p style="font-size:19px;margin:10px 0 0">vehículos eléctricos vendidos entre 2024 y 2026. El 67,5&nbsp;% lleva baterías <abbr title="Litio ferrofosfato">LFP</abbr>.</p></div>
     <div class="cmp" id="cmp">
       <div class="row"><span>SAEB en operación</span><div class="tr"><div class="fl" style="width:.71%"></div></div><strong>17,3 MWh</strong></div>
       <div class="row"><span>Baterías de vehículos</span><div class="tr"><div class="fl" style="width:100%"></div></div><strong>2.426,5 MWh</strong></div>
@@ -352,7 +385,7 @@ main{display:grid;gap:clamp(16px,2vw,24px)}
     <dt>STN / STR</dt><dd>Sistemas de Transmisión Nacional y Regional.</dd>
   </dl></details>
 </section>
-<p class="nota" style="margin:8px 4px 0">Prototipo. Cifras y normas del respaldo publicado del 2026-10-29. Los botones «↗» abren la página real del sitio publicado.</p>
+<p class="proto">Prototipo. Cifras y normas del respaldo publicado del 2026-10-29. Los botones «↗» abren la página real del sitio publicado.</p>
 </main>
 </div>
 
@@ -397,14 +430,14 @@ document.getElementById('bat').innerHTML=[['op',17.34],['plan',415.482],['off',4
 const mapa=document.getElementById('mapa'),tec=document.getElementById('tec');
 mapa.insertAdjacentHTML('beforeend',P.map((p,i)=>{const s=Math.max(14,Math.sqrt(p[12])*3.2);return `<button class="dot" data-i="${i}" aria-label="${p[0]}" style="left:${(p[10]+79.02)/12.17*100}%;top:${(12.46-p[9])/16.69*100}%;width:${s}px;height:${s}px;background:${C[p[2]]}"></button>`}).join(''));
 const dots=[...mapa.querySelectorAll('.dot')];
-let fijo=false;
+let fijo=false,manual=false;
 const ficha=i=>{const p=P[i];dots.forEach((d,j)=>d.classList.toggle('sel',j===i));
  tec.innerHTML=`<h3>${p[0]}</h3><span class="est" style="background:${C[p[2]]};color:var(--ink)">${p[2]}</span><dl>
  <div><dt>Operador</dt><dd>${p[1]}</dd></div><div><dt>Ubicación</dt><dd>${p[7]}, ${p[8]}</dd></div><div><dt>FPO</dt><dd>${p[4]}</dd></div>
  <div><dt>Potencia</dt><dd>${num(p[11])} MW</dd></div><div><dt>Energía</dt><dd>${num(p[12])} MWh</dd></div><div><dt>Duración</dt><dd>${fmt(p[12]/p[11],1)} h</dd></div>
  <div><dt>Tecnología</dt><dd>${p[3]}</dd></div><div><dt>Punto de conexión</dt><dd>${p[6]?fmt(p[6],1)+' kV':'Sin dato'}</dd></div><div></div>
  <dd class="w"><span style="font-weight:400;opacity:.75">Servicio: </span>${p[5]}</dd></dl>`;};
-dots.forEach((d,i)=>d.addEventListener('click',()=>{fijo=true;ficha(i);}));
+dots.forEach((d,i)=>d.addEventListener('click',()=>{fijo=true;manual=true;ficha(i);}));
 const ANIOS=[...new Set(P.map(p=>p[4]))].sort((a,b)=>a-b);
 const aniosEl=document.getElementById('anios'),anioEl=document.getElementById('anio'),cuenta=document.getElementById('cuenta');
 aniosEl.innerHTML=ANIOS.map(y=>`<button data-y="${y}" aria-pressed="false">${y}</button>`).join('');
@@ -424,9 +457,9 @@ const verAnio=(y,anim)=>{
 };
 let timer=null;
 const parar=()=>{clearInterval(timer);timer=null;};
-const reproducir=()=>{parar();fijo=false;let k=0;verAnio(ANIOS[0],true);
+const reproducir=()=>{parar();fijo=false;manual=true;let k=0;verAnio(ANIOS[0],true);
   timer=setInterval(()=>{k++;if(k>=ANIOS.length){parar();return;}verAnio(ANIOS[k],true);},1000);};
-yBtns.forEach(b=>b.addEventListener('click',()=>{parar();fijo=false;verAnio(+b.dataset.y,true);}));
+yBtns.forEach(b=>b.addEventListener('click',()=>{parar();fijo=false;manual=true;verAnio(+b.dataset.y,true);}));
 document.getElementById('play').addEventListener('click',reproducir);
 verAnio(ANIOS[ANIOS.length-1],false);
 // 3 · Duración por año y usos
@@ -435,8 +468,8 @@ let g='';for(let h=0;h<=5;h++)g+=`<div class="gl" style="bottom:${h/5*100}%"><sp
 const off={6:-1.2,7:1.2};
 const etq={0:'Termozipa',1:'UPME STR 01-2021',5:'Chenche',9:'Bosques 8 y Andromeda'};
 P.forEach((p,i)=>{const x=(p[4]-2021)/9*100+(off[i]||0)+(i===10?1.2:0)-(i===9?1.2:0);const y=p[12]/p[11]/5*100;
- g+=`<div class="pd" title="${p[0]}: ${fmt(p[12]/p[11],1)} h" style="left:${x}%;bottom:${y}%;background:${C[p[2]]}"></div>`;
- if(etq[i])g+=`<div class="lb" style="left:${x}%;bottom:${y}%;${x>55?'transform:translate(calc(-100% - 12px),50%)':''}">${etq[i]}</div>`;});
+ g+=`<div class="pd" data-i="${i}" title="${p[0]}: ${fmt(p[12]/p[11],1)} h" style="left:${x}%;bottom:${y}%;background:${C[p[2]]}"></div>`;
+ if(etq[i])g+=`<div class="lb" data-i="${i}" style="left:${x}%;bottom:${y}%;${x>55?'transform:translate(calc(-100% - 12px),50%)':''}">${etq[i]}</div>`;});
 plot.innerHTML=g;
 document.getElementById('xt').innerHTML=[2021,2023,2025,2027,2030].map(y=>`<span>${y}</span>`).join('');
 const U=[["Inyección de energía en la noche",3],["Autoconsumo PV y respaldo",3],["Contratos de largo plazo (mercado regulado)",2],["Regulación primaria de frecuencia",1],["Suavizar fluctuaciones de la generación solar",1],["Alivio de retrasos en transmisión",1]];
@@ -458,11 +491,14 @@ ruta.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>sh
 show(3);
 
 // Navegación y stepper
-const offTop=()=>56+66;
-const ajustar=()=>document.documentElement.style.setProperty('--off-top',offTop()+'px');ajustar();addEventListener('resize',ajustar);
+document.querySelectorAll('.kick').forEach(k=>k.insertAdjacentHTML('beforeend','<span class="kl" aria-hidden="true"></span>'));
+const BAR=56;
+document.documentElement.style.setProperty('--off-top',BAR+'px');
 const ir=id=>{const el=document.getElementById(id);if(!el)return;
-  const y=id==='top'?0:el.getBoundingClientRect().top+scrollY-offTop();
-  if(hasG&&window.ScrollToPlugin)gsap.to(window,{scrollTo:{y,autoKill:true},duration:.8,ease:'power2.inOut'});else window.scrollTo({top:y,behavior:reduce?'auto':'smooth'});};
+  const y=id==='top'?0:Math.round(el.getBoundingClientRect().top+scrollY-BAR);
+  // Si algo cambia de alto durante el desplazamiento (p. ej. la ficha del mapa), se corrige al llegar
+  const fin=()=>{const y2=id==='top'?0:Math.round(el.getBoundingClientRect().top+scrollY-BAR);if(Math.abs(y2-scrollY)>2)gsap.to(window,{scrollTo:{y:y2,autoKill:true},duration:.25,ease:'power1.out'});};
+  if(hasG&&window.ScrollToPlugin)gsap.to(window,{scrollTo:{y,autoKill:true},duration:.8,ease:'power2.inOut',onComplete:fin});else window.scrollTo({top:y,behavior:reduce?'auto':'smooth'});};
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>ir(b.dataset.go)));
 const stBtns=[...document.querySelectorAll('.stepper .st')],actual=document.getElementById('actual');
 const marcar=id=>{const k=CAPS.findIndex(c=>c[0]===id);
@@ -475,38 +511,89 @@ if(hasG){
   gsap.fromTo('#lleno',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:'main',start:'top 40%',end:'bottom 70%',scrub:.3}});
   CAPS.forEach(c=>ScrollTrigger.create({trigger:'#'+c[0],start:'top 45%',end:'bottom 45%',onToggle:s=>{if(s.isActive)marcar(c[0]);}}));
   ScrollTrigger.create({trigger:'#top',start:'top top',end:'bottom 45%',onToggle:s=>{if(s.isActive)marcar('');}});
+  // Portada: entrada al cargar
   gsap.from('.kpis div',{y:24,opacity:0,stagger:.1,duration:.7,ease:'power3.out',delay:.2});
   gsap.from('.plan-r li',{x:30,opacity:0,stagger:.08,duration:.6,ease:'power3.out',delay:.4});
-  // Cada parte se anima completa al aparecer (no depende de seguir bajando)
-  const al=(trigger,start='top 75%')=>({scrollTrigger:{trigger,start,toggleActions:'play none none none'}});
-  gsap.utils.toArray('.ch').forEach(s=>gsap.from(s.querySelectorAll(':scope > .kick, :scope > h2, :scope > .lede'),{y:24,opacity:0,stagger:.1,duration:.6,ease:'power3.out',...al(s,'top 80%')}));
-  // Ambiente del sol
+  // Entradas suaves (títulos y bloques secundarios): se reproducen completas una vez
+  const al=(trigger,start='top 80%')=>({scrollTrigger:{trigger,start,toggleActions:'play none none none'}});
+  // Scrub para lo que narra: empieza al asomar y TERMINA con el elemento aún completo en pantalla
+  const sc=(trigger,start='top 85%',end='center 55%')=>({trigger,start,end,scrub:.6});
+  gsap.utils.toArray('.ch').forEach(s=>{
+    const kl=s.querySelector('.kl');
+    if(kl)gsap.fromTo(kl,{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:s,start:'top 80%',end:'top 30%',scrub:.5}});
+    gsap.from(s.querySelectorAll(':scope > .kick, :scope > h2, :scope > .lede, :scope > div > h2'),{y:28,opacity:0,stagger:.12,duration:.7,ease:'power3.out',...al(s,'top 78%')});
+  });
+  // 1 · Ambiente del sol (bucle solo mientras se ve)
   const rayos=gsap.to('.sol .rayos',{rotate:360,duration:18,ease:'none',repeat:-1,paused:true});
   const halo=gsap.to('.sol .halo',{scale:1.15,opacity:.45,duration:1.4,yoyo:true,repeat:-1,ease:'sine.inOut',paused:true});
   const flujo=gsap.timeline({repeat:-1,paused:true});
   gsap.utils.toArray('.flujo i').forEach((p,k)=>flujo.to(p,{keyframes:{left:['0%','calc(100% - 12px)'],opacity:[0,1,1,0]},duration:1.8,ease:'none'},k*.6));
   ScrollTrigger.create({trigger:'#carga',start:'top bottom',end:'bottom top',onToggle:s=>[rayos,halo,flujo].forEach(a=>s.isActive?a.play():a.pause())});
-  // Llenado de la batería: se reproduce entero en unos 3 s
+  // 1 · La batería se llena con el scroll
   const pctEl=document.getElementById('pct'),cnt={v:0};
-  gsap.timeline(al('#carga','top 70%'))
-    .from('.sol',{scale:.3,opacity:0,rotate:-120,duration:.6,ease:'back.out(2)'})
-    .from('.flujo',{scaleX:0,transformOrigin:'0 50%',duration:.35})
-    .from('#bat .seg.op',{scaleX:0,transformOrigin:'0 50%',duration:.7,ease:'power2.out'})
-    .fromTo(cnt,{v:0},{v:3.63,duration:.7,ease:'power2.out',onUpdate:()=>{pctEl.textContent=fmt(cnt.v,1);}},'<')
+  gsap.timeline({scrollTrigger:sc('#carga','top 88%','center 55%'),defaults:{ease:'none'}})
+    .from('.sol',{scale:.3,opacity:0,rotate:-120,duration:.5})
+    .from('.flujo',{scaleX:0,transformOrigin:'0 50%',duration:.3})
+    .from('#bat .seg.op',{scaleX:0,transformOrigin:'0 50%',duration:.6})
+    .fromTo(cnt,{v:0},{v:3.63,duration:.6,onUpdate:()=>{pctEl.textContent=fmt(cnt.v,1);}},'<')
     .from('.bat-t div:nth-child(1)',{y:14,opacity:0,duration:.3},'<.3')
-    .from('#bat .seg.plan',{clipPath:'inset(0 100% 0 0)',duration:1,ease:'power1.inOut'})
+    .from('#bat .seg.plan',{clipPath:'inset(0 100% 0 0)',duration:1})
     .from('.bat-t div:nth-child(2)',{y:14,opacity:0,duration:.3},'<.5')
     .from('#bat .seg.off',{opacity:0,x:-24,duration:.4})
-    .from('.bat-t div:nth-child(3)',{y:14,opacity:0,duration:.3},'<');
-  gsap.from('.etapa',{y:24,opacity:0,stagger:.1,duration:.5,ease:'power2.out',...al('#tablero','top 85%')});
-  // Mapa: al llegar, se reproduce año por año una vez
+    .from('.bat-t div:nth-child(3)',{y:14,opacity:0,duration:.3},'<')
+    .to({},{duration:.15});
+  gsap.from('.etapa',{y:24,opacity:0,stagger:.1,duration:.5,ease:'power2.out',...al('#tablero','top 88%')});
+  // 2 · Mapa: el scroll mueve el año; si la persona toca un año, un punto o «Ver año por año», manda su elección
+  const split=document.querySelector('#donde .split');
+  let lastY=ANIOS[0];
   verAnio(ANIOS[0],false);
-  ScrollTrigger.create({trigger:'#mapa',start:'top 65%',once:true,onEnter:reproducir});
-  gsap.from('#plot .pd',{scale:0,stagger:.06,duration:.4,ease:'back.out(3)',...al('#plot')});
-  gsap.from('#usos .fl',{scaleX:0,transformOrigin:'0 50%',stagger:.08,duration:.6,ease:'power2.out',...al('#usos')});
-  gsap.from('#ruta button',{y:16,opacity:0,stagger:.1,duration:.4,...al('#ruta','top 85%')});
-  gsap.from('#cmp .fl',{scaleX:0,transformOrigin:'0 50%',stagger:.5,duration:1,ease:'power2.out',...al('#cmp')});
-  gsap.from('.news article',{y:24,opacity:0,stagger:.1,duration:.5,...al('.news','top 85%')});
+  const porScroll=p=>{if(manual)return;const n=ANIOS.length,y=ANIOS[Math.max(0,Math.min(n-1,Math.floor(p*n)))];
+    if(y!==lastY){lastY=y;verAnio(y,true);}};
+  const retomar=()=>{manual=false;parar();fijo=false;lastY=null;};
+  const libre=()=>ScrollTrigger.create({trigger:'#mapa',start:'top 85%',end:'bottom bottom-=24',
+    onUpdate:s=>porScroll(s.progress),onToggle:s=>{if(s.isActive){retomar();porScroll(s.progress);}}});
+  const mm=gsap.matchMedia();
+  mm.add({pin:'(min-width:900px) and (min-height:600px)',sin:'not all and (min-width:900px) and (min-height:600px)'},ctx=>{
+    if(ctx.conditions.sin){libre();return;}
+    const st=document.getElementById('stepper').getBoundingClientRect();
+    const top=Math.round(64+st.height+14);
+    // El pin solo se usa si toda la escena (años, ficha y mapa) cabe en la pantalla
+    if(split.offsetHeight>innerHeight-top-12){libre();return;}
+    ScrollTrigger.create({trigger:split,start:'top '+top,end:()=>'+='+Math.round(Math.max(720,innerHeight*1.15)),pin:true,pinSpacing:true,anticipatePin:1,refreshPriority:1,
+      // 85 % del recorrido avanza los años; el 15 % final deja ver el mapa completo antes de soltarlo
+      onUpdate:s=>porScroll(s.progress/.85),onToggle:s=>{if(s.isActive){retomar();porScroll(s.progress/.85);}}});
+  });
+  // 3 · Duración: los puntos aparecen en orden de FPO con el scroll; los usos se llenan
+  const tl3=gsap.timeline({scrollTrigger:sc('#plot','top 85%','center 50%'),defaults:{ease:'none'}});
+  P.map((p,i)=>i).sort((a,b)=>P[a][4]-P[b][4]||a-b).forEach((i,k)=>{
+    tl3.from(`#plot .pd[data-i="${i}"]`,{scale:0,opacity:0,duration:.4},k*.3);
+    const lb=plot.querySelector(`.lb[data-i="${i}"]`);if(lb)tl3.from(lb,{opacity:0,duration:.3},'<.2');});
+  tl3.to({},{duration:.3});
+  gsap.from('#usos .fl',{scaleX:0,transformOrigin:'0 50%',stagger:.15,ease:'none',scrollTrigger:sc('#usos','top 88%','center 55%')});
+  // 4 · Reglas
+  gsap.from('#ruta button',{y:16,opacity:0,stagger:.1,duration:.4,...al('#ruta','top 88%')});
+  // 5 · Movilidad: primero la barra de los SAEB, luego la de vehículos
+  gsap.timeline({scrollTrigger:sc('#cmp','top 88%','center 55%'),defaults:{ease:'none'}})
+    .from('#cmp .row:nth-child(1) .fl',{scaleX:0,transformOrigin:'0 50%',duration:.3})
+    .from('#cmp .row:nth-child(2) .fl',{scaleX:0,transformOrigin:'0 50%',duration:1.2})
+    .from('#cmp strong',{opacity:0,stagger:.2,duration:.3},'<.4');
+  gsap.from('.news article',{y:24,opacity:0,stagger:.1,duration:.5,...al('.news','top 88%')});
+  // Cambio de capítulo: el fondo y el texto de la página transicionan al color propio de cada capítulo
+  const secs=gsap.utils.toArray('.ch');
+  const VAR={'p-day':['--day','--ink'],'p-light':['--card','--ink'],'p-dark':['--brand','--on-brand'],'p-paper':['#ffffff','--ink'],'p-acc':['--acc','--on-acc']};
+  let cols=[];
+  const leer=()=>{const cs=getComputedStyle(document.body),v=x=>x.startsWith('--')?cs.getPropertyValue(x).trim():x;
+    cols=secs.map(s=>{const k=Object.keys(VAR).find(c=>s.classList.contains(c));return VAR[k].map(v);});
+    cols.base=[v('--bg'),v('--ink')];};
+  const pintar=()=>{const vh=innerHeight;let bg=cols.base[0],fg=cols.base[1];
+    secs.forEach((s,k)=>{const t=gsap.utils.clamp(0,1,(vh*.75-s.getBoundingClientRect().top)/(vh*.35));
+      if(t>0){bg=gsap.utils.interpolate(bg,cols[k][0],t);fg=gsap.utils.interpolate(fg,cols[k][1],t);}});
+    document.body.style.backgroundColor=bg;document.body.style.color=fg;};
+  leer();document.documentElement.classList.add('pinta');
+  ScrollTrigger.create({start:0,end:'max',onUpdate:pintar,onRefresh:pintar});
+  pal.forEach(b=>b.addEventListener('click',()=>{leer();pintar();}));
+  pintar();
+  addEventListener('load',()=>ScrollTrigger.refresh());
 }else{
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)marcar(e.target.id);}),{rootMargin:'-45% 0px -55% 0px'});
   CAPS.forEach(c=>io.observe(document.getElementById(c[0])));
