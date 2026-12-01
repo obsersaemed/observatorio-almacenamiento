@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- Prototipo del recorrido guiado (spec 009). Maqueta para discusión: no es la app. -->
+<title>Recorrido Observatorio SAEB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:wght@400;600&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE observatorio técnico para el sector eléctrico y el gobierno: claro, sin simplificar de más
+   IDEA un tablero de seguimiento contado por capítulos: avance, ubicación, datos técnicos, reglas, movilidad, actualidad
+   PICTURE cada capítulo tiene su escena: tablero por estado, mapa con ficha técnica, duración por año, ruta normativa
+   COLOUR tres paletas intercambiables; cada capítulo con su propio fondo
+   TYPE la de cada paleta
+   LAYOUT portada con cifras; barra de capítulos fija; número grande por capítulo */
+:root{color-scheme:light}
+.tA{--bg:#ffffff;--ink:#0e1a14;--brand:#063d26;--on-brand:#ffffff;--op:#00c46a;--plan:#ffd23f;--off:#9bb0a5;--acc:#ffd23f;--on-acc:#0e1a14;--day:#fff6cf;--card:#e9f6ef;--line:#cfe3d8;--disp:Archivo,sans-serif;--text:Archivo,sans-serif}
+.tB{--bg:#fbfcff;--ink:#0d1b5c;--brand:#10249a;--on-brand:#ffffff;--op:#ff5f1f;--plan:#8aa0ff;--off:#b8c2e6;--acc:#ff5f1f;--on-acc:#ffffff;--day:#eef2ff;--card:#e4eaff;--line:#d5ddfb;--disp:'IBM Plex Sans Condensed',sans-serif;--text:'IBM Plex Sans',sans-serif}
+.tC{--bg:#fffaf3;--ink:#1e1b4b;--brand:#1e1b4b;--on-brand:#ffffff;--op:#ff6b4a;--plan:#ffb020;--off:#c9c3e6;--acc:#ffb020;--on-acc:#1e1b4b;--day:#ffe9bf;--card:#efeaff;--line:#e0d9f5;--disp:Manrope,sans-serif;--text:Manrope,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--text);overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.in{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.p-day{background:var(--day);color:var(--ink)}
+.p-light{background:var(--card);color:var(--ink)}
+.p-dark{background:var(--brand);color:var(--on-brand)}
+.p-paper{background:var(--bg);color:var(--ink)}
+.p-acc{background:var(--acc);color:var(--on-acc)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--brand);color:var(--on-brand);box-shadow:0 1px 0 rgba(255,255,255,.15)}
+.bar .in{display:flex;align-items:center;gap:18px;height:56px}
+.logo{font-family:var(--disp);font-weight:800;white-space:nowrap;background:none;border:0;padding:0;cursor:pointer}
+.caps{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.caps button{font-size:14px;border:0;background:none;padding:6px 10px;border-radius:999px;white-space:nowrap;opacity:.75;cursor:pointer;min-height:36px}
+.caps button:hover{opacity:1}
+.caps button.on{background:var(--acc);color:var(--on-acc);opacity:1;font-weight:700}
+.prog{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
+@media(max-width:760px){.caps button:not(.on){display:none}}
+.ch{padding-block:clamp(56px,8vw,110px)}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:end;padding-bottom:28px;border-bottom:2px solid currentColor}
+.num{font-family:var(--disp);font-weight:800;font-size:clamp(80px,13vw,168px);line-height:.8;letter-spacing:-.05em;opacity:.9}
+.kick{font-size:15px;font-weight:700;opacity:.75;margin-bottom:8px}
+.ch h2{font-size:clamp(30px,4.4vw,50px);max-width:22ch}
+.lede{font-size:19px;max-width:60ch;margin:22px 0 0;opacity:.85}
+.mas{display:inline-flex;gap:8px;align-items:center;margin-top:28px;font-weight:700;background:none;border:0;border-bottom:2px solid currentColor;padding:2px 0;cursor:pointer}
+.nota{font-size:14px;opacity:.75;margin-top:12px}
+@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr)}}
+abbr{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+/* Portada */
+.hero{position:relative;overflow:hidden;margin-top:calc(-1*env(safe-area-inset-top,0px))}
+.hero .in{position:relative;padding-block:clamp(64px,9vw,110px) 48px}
+.hero h1{font-size:clamp(40px,6vw,76px);max-width:15ch}
+.hero p.sub{font-size:20px;max-width:46ch;opacity:.9;margin:20px 0 0}
+.hero .map{position:absolute;right:max(2vw,0px);top:0;height:100%;aspect-ratio:781/1040;pointer-events:none}
+.hero .map img{width:100%;height:100%;filter:invert(1);opacity:.14}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;margin-top:44px;background:rgba(255,255,255,.25);border-block:1px solid rgba(255,255,255,.25)}
+.kpis div{background:var(--brand);padding:18px 20px 18px 0}
+.kpis strong{display:block;font-family:var(--disp);font-weight:800;font-size:clamp(30px,3.6vw,44px);white-space:nowrap;line-height:1.1}
+.kpis strong.a{color:var(--acc)}
+.kpis span{font-size:15px;opacity:.85}
+.indice{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:center}
+.indice button{border:1px solid currentColor;background:none;border-radius:999px;padding:8px 14px;cursor:pointer;font-size:15px}
+.indice button:hover{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.act{font-size:14px;opacity:.8;margin-top:18px}
+@media(max-width:760px){.hero .map{right:-40%}}
+/* 1 · Avance */
+.tablero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:36px}
+.etapa{background:var(--bg);border-radius:14px;padding:14px;border-top:6px solid var(--c)}
+.etapa h3{font-size:18px;display:flex;justify-content:space-between;gap:8px}
+.etapa ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.etapa li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.3}
+.etapa li b{display:block;font-size:15px}
+.etapa li span{white-space:nowrap;opacity:.8}
+@media(max-width:899px){.tablero{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.tablero{grid-template-columns:minmax(0,1fr)}}
+.bat{display:flex;align-items:center;gap:8px;margin-top:40px}
+.bat-b{flex:1;display:flex;gap:4px;height:72px;border:4px solid currentColor;border-radius:14px;padding:5px}
+.bat-c{width:12px;height:40%;background:currentColor;border-radius:0 6px 6px 0}
+.seg{height:100%;border-radius:6px;min-width:8px}
+.bat-t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;margin-top:10px;font-size:15px}
+.bat-t b{font-family:var(--disp);font-size:22px}
+.ley{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin-top:14px}
+.ley i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* 2 · Dónde */
+.split{display:grid;gap:32px;align-items:start;margin-top:36px}
+@media(min-width:900px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mapa{position:relative;aspect-ratio:781/1040;max-height:calc(100vh - 120px);max-width:calc((100vh - 120px)*.75);margin-inline:auto;width:100%}
+.mapa img{width:100%;height:100%;opacity:.5}
+.dot{position:absolute;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--bg);padding:0;cursor:pointer}
+.dot.sel{outline:3px solid var(--ink);outline-offset:2px}
+.anio{font-family:var(--disp);font-weight:800;font-size:clamp(56px,7vw,96px);line-height:1;color:var(--brand)}
+.tec{background:var(--bg);border-radius:16px;padding:20px;margin-top:18px}
+.tec h3{font-size:24px}
+.tec .est{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:8px}
+.tec dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:16px 0 0}
+.tec dt{font-size:13px;opacity:.75}
+.tec dd{margin:0;font-weight:700}
+.tec dd.w{grid-column:1/-1}
+/* 3 · Datos técnicos */
+.g3{display:grid;gap:48px;margin-top:40px}
+@media(min-width:900px){.g3{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.plot{position:relative;height:320px;margin:16px 0 0 34px;border-left:2px solid currentColor;border-bottom:2px solid currentColor}
+.plot .gl{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,255,255,.25);font-size:13px}
+.plot .gl span{position:absolute;left:-34px;top:-10px}
+.plot .pd{position:absolute;width:16px;height:16px;border-radius:50%;transform:translate(-50%,50%);border:2px solid var(--brand)}
+.plot .lb{position:absolute;font-size:13px;white-space:nowrap;transform:translate(12px,50%)}
+.xt{display:flex;justify-content:space-between;margin-left:34px;font-size:13px;margin-top:6px}
+.usos{display:grid;gap:12px;margin-top:16px}
+.uso{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px}
+.uso .tr{grid-column:1/-1;height:10px;background:rgba(255,255,255,.15);border-radius:5px;overflow:hidden}
+.uso .fl{height:100%;background:var(--acc);border-radius:5px}
+/* 4 · Reglas */
+.ruta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px;position:relative}
+.ruta::before{content:"";position:absolute;left:12.5%;right:12.5%;top:22px;height:3px;background:var(--line)}
+.ruta button{position:relative;background:none;border:0;cursor:pointer;padding:0 6px;text-align:center}
+.ruta i{display:block;width:44px;height:44px;margin:0 auto 10px;border-radius:50%;background:var(--bg);border:3px solid var(--brand);font-style:normal;font-family:var(--disp);font-weight:800;line-height:38px;font-size:15px}
+.ruta button[aria-selected=true] i{background:var(--brand);color:var(--on-brand)}
+.ruta b{display:block;font-family:var(--disp);font-size:16px}
+.ruta span{font-size:14px;opacity:.75}
+.ficha{margin-top:30px;background:var(--card);border-radius:18px;padding:clamp(20px,3vw,36px);display:grid;gap:24px}
+@media(min-width:900px){.ficha{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg);margin:0 6px 6px 0}
+.chip.key{background:var(--acc);color:var(--on-acc)}
+.ficha h3{font-size:clamp(24px,3vw,34px);margin:8px 0 0}
+.ficha .t{font-size:15px;opacity:.8;margin:8px 0 0}
+.ficha .res{font-size:18px;margin:14px 0 0}
+.ficha details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.ficha summary{cursor:pointer;font-weight:700}
+.ficha details p{margin:10px 0 0}
+.ficha a.of{display:inline-block;margin-top:18px;font-weight:700;background:var(--brand);color:var(--on-brand);padding:12px 18px;border-radius:10px;text-decoration:none}
+.tits{display:grid;gap:10px;align-content:start}
+.tits div{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:15px}
+.tits b{display:block;font-family:var(--disp)}
+@media(max-width:600px){.ruta b{font-size:14px}.ruta span{display:none}}
+/* 5 · Movilidad */
+.vgrid{display:grid;gap:40px;margin-top:36px;align-items:end}
+@media(min-width:900px){.vgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.vbig{font-family:var(--disp);font-weight:800;font-size:clamp(72px,11vw,150px);line-height:.9;letter-spacing:-.04em}
+.cmp{display:grid;gap:18px}
+.cmp .row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:12px;align-items:center}
+.cmp .tr{height:38px;background:rgba(0,0,0,.1);border-radius:6px;overflow:hidden}
+.cmp .fl{height:100%;border-radius:6px;background:currentColor;min-width:6px}
+.cmp strong{font-family:var(--disp);white-space:nowrap}
+@media(max-width:600px){.cmp .row{grid-template-columns:minmax(0,1fr) auto}.cmp .tr{grid-column:1/-1;grid-row:2}}
+/* 6 · Hoy y cierre */
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px;margin-top:36px}
+.news article{background:var(--bg);border-radius:14px;padding:20px;border-top:6px solid var(--op)}
+.news time{font-size:14px;opacity:.75}
+.news h3{font-size:20px;margin-top:6px;line-height:1.2}
+.news p{font-size:14px;margin:10px 0 0;opacity:.75}
+.fin .in{display:grid;gap:32px}
+@media(min-width:900px){.fin .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.btn{display:inline-block;background:var(--acc);color:var(--on-acc);font-weight:800;padding:14px 22px;border-radius:10px;border:0;cursor:pointer;margin-top:20px}
+.glos dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;margin:12px 0 0;font-size:15px}
+.glos dt{font-weight:800;font-family:var(--disp)}
+.glos dd{margin:0;opacity:.9}
+.glos summary{cursor:pointer;font-weight:700;font-size:18px}
+/* Prototipo */
+.pal{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:4px;align-items:center;background:#fff;color:#111;border:1px solid #ccc;border-radius:999px;padding:4px 4px 4px 12px;font:600 13px/1 system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.pal button{border:0;border-radius:999px;padding:8px 12px;cursor:pointer;background:#eee;min-height:36px;color:#111}
+.pal button[aria-pressed=true]{background:#111;color:#fff}
+.toast{position:fixed;left:50%;bottom:max(76px,calc(env(safe-area-inset-bottom,0px) + 76px));transform:translateX(-50%);z-index:40;background:#111;color:#fff;font:15px/1.4 system-ui,sans-serif;padding:12px 16px;border-radius:10px;width:min(460px,calc(100vw - 32px))}
+</style>
+
+<body class="tC">
+<header class="bar"><div class="in">
+  <button class="logo" data-go="top">Observatorio SAEB</button>
+  <nav class="caps" aria-label="Capítulos"></nav>
+</div><div class="prog" id="prog"></div></header>
+
+<section class="hero p-dark" id="top"><div class="map" aria-hidden="true"><img src="/fondo-colombia.png" alt=""></div><div class="in">
+  <h1>Almacenamiento con baterías en Colombia</h1>
+  <p class="sub">Seguimiento a los proyectos <abbr title="Sistemas de almacenamiento de energía con baterías">SAEB</abbr> del país: cuánto hay instalado, dónde está, sus datos técnicos y las normas que los rigen.</p>
+  <div class="kpis">
+    <div><strong>18,0 MW</strong><span>potencia en operación</span></div>
+    <div><strong>17,3 MWh</strong><span>energía en operación</span></div>
+    <div><strong class="a">107,2 MW</strong><span>anunciados o en construcción</span></div>
+    <div><strong>11</strong><span>proyectos identificados</span></div>
+  </div>
+  <div class="indice" id="indice"></div>
+  <p class="act">Datos actualizados al 29 de octubre de 2026.</p>
+</div></section>
+
+<section class="ch p-day" id="avance"><div class="in">
+  <div class="head"><div class="num">1</div><div><div class="kick">Cómo avanzan los proyectos</div><h2>Cinco proyectos ya operan, pero son solo el 3,6 % de la energía identificada</h2></div></div>
+  <div class="tablero" id="tablero"></div>
+  <div class="bat"><div class="bat-b" id="bat"></div><div class="bat-c"></div></div>
+  <div class="bat-t"><span><b>17,3 MWh</b> en operación</span><span><b>415,5 MWh</b> anunciados o en construcción</span><span><b>45,0 MWh</b> inactivos</span></div>
+  <p class="nota">Los dos proyectos más grandes, Bosques Solares de los Llanos 8 y Parque Solar Andromeda, suman 390 MWh y tienen <abbr title="Fecha de puesta en operación">FPO</abbr> en 2030.</p>
+  <button class="mas" data-dest="/mapa">Ver el inventario completo →</button>
+</div></section>
+
+<section class="ch p-light" id="donde"><div class="in">
+  <div class="head"><div class="num">2</div><div><div class="kick">Dónde están</div><h2>Once proyectos en nueve departamentos, de Nariño al Atlántico</h2></div></div>
+  <div class="split">
+    <div>
+      <div class="anio" id="anio">2021</div>
+      <div class="ley"><span><i style="background:var(--op)"></i>En operación</span><span><i style="background:var(--plan)"></i>Anunciado o en construcción</span><span><i style="background:var(--off)"></i>Inactivo</span></div>
+      <div class="tec" id="tec" aria-live="polite"></div>
+      <p class="nota">Toca un punto del mapa para ver su ficha técnica. El tamaño del punto es la energía (MWh).</p>
+      <button class="mas" data-dest="/mapa">Explorar el mapa con filtros →</button>
+    </div>
+    <div class="mapa" id="mapa"><img src="/fondo-colombia.png" alt=""></div>
+  </div>
+</div></section>
+
+<section class="ch p-dark" id="tecnica"><div class="in">
+  <div class="head"><div class="num">3</div><div><div class="kick">Datos técnicos</div><h2>Los proyectos nuevos almacenan más horas: de menos de 1 a cerca de 4</h2></div></div>
+  <div class="g3">
+    <div><div style="font-weight:700">Duración (MWh ÷ MW, en horas) según año de FPO</div>
+      <div class="plot" id="plot"></div><div class="xt" id="xt"></div></div>
+    <div><div style="font-weight:700">Para qué se usan</div><div class="usos" id="usos"></div>
+      <p class="nota">Tecnología: 8 proyectos Li-ion y 3 LFP, según la clasificación de la fuente.</p></div>
+  </div>
+  <button class="mas" data-dest="/mapa">Ver las gráficas de implementación →</button>
+</div></section>
+
+<section class="ch p-paper" id="reglas"><div class="in">
+  <div class="head"><div class="num">4</div><div><div class="kick">Las reglas del juego</div><h2>La norma que hay que conocer: Resolución CREG 101 113 de 2026</h2></div></div>
+  <p class="lede">Cuatro hitos explican cómo se llegó al marco actual. Elige uno para ver qué dice, entenderlo mejor e ir al texto oficial. 12 de los 25 documentos que sigue el observatorio son de 2025 y 2026.</p>
+  <div class="ruta" role="tablist" id="ruta"></div>
+  <div class="ficha" id="ficha" role="tabpanel"></div>
+  <button class="mas" data-dest="/normativa">Ver las 25 normas y estudios →</button>
+</div></section>
+
+<section class="ch p-acc" id="movilidad"><div class="in">
+  <div class="head"><div class="num">5</div><div><div class="kick">Almacenamiento en movimiento</div><h2>Las baterías de los vehículos eléctricos suman unas 140 veces más energía</h2></div></div>
+  <div class="vgrid">
+    <div><div class="vbig">45.346</div><p style="font-size:19px;margin:10px 0 0">vehículos eléctricos vendidos entre 2024 y 2026. El 67,5 % lleva baterías <abbr title="Litio ferrofosfato">LFP</abbr>.</p></div>
+    <div class="cmp" id="cmp">
+      <div class="row"><span>SAEB en operación</span><div class="tr"><div class="fl" style="width:.71%"></div></div><strong>17,3 MWh</strong></div>
+      <div class="row"><span>Baterías de vehículos</span><div class="tr"><div class="fl" style="width:100%"></div></div><strong>2.426,5 MWh</strong></div>
+    </div>
+  </div>
+  <p class="nota">Es la capacidad de las baterías en circulación, no energía conectada a la red: capacidad promedio de cada línea por unidades vendidas.</p>
+  <button class="mas" data-dest="/vehiculos">Explorar vehículos eléctricos →</button>
+</div></section>
+
+<section class="ch p-light" id="hoy"><div class="in">
+  <div class="head"><div class="num">6</div><div><div class="kick">Lo más reciente</div><h2>Lo que está pasando en el sector</h2></div></div>
+  <div class="news">
+    <article><time>21 de octubre de 2026</time><h3>MinAmbiente propone agilizar la instalación de baterías para almacenar energía de cara a El Niño</h3><p>Ministerio de Ambiente y Desarrollo Sostenible</p></article>
+    <article><time>8 de octubre de 2026</time><h3>Celsia acelera su apuesta por BESS en Colombia: «Nuestra meta es llegar a 1 GWh en los próximos cinco años»</h3><p>Energía Estratégica</p></article>
+    <article><time>25 de agosto de 2026</time><h3>Baterías ganan espacio en Colombia ante presión sobre la red y riesgo de racionamiento eléctrico para 2026-2027</h3><p>Portafolio</p></article>
+  </div>
+  <button class="mas" data-dest="/noticias">Todas las noticias →</button>
+</div></section>
+
+<section class="ch fin p-dark"><div class="in">
+  <div><h2 style="max-width:18ch">¿Tienes datos de un proyecto, una norma o una noticia?</h2>
+    <p style="margin:14px 0 0;opacity:.9">El observatorio se construye con el sector. Escríbenos a obsersae_med@unal.edu.co o envía tu aporte; un editor lo revisa antes de publicarlo.</p>
+    <button class="btn" data-dest="/aportar">Aportar al observatorio</button></div>
+  <details class="glos" open><summary>Glosario</summary><dl>
+    <dt>SAEB</dt><dd>Sistema de almacenamiento de energía con baterías.</dd>
+    <dt>MW / MWh</dt><dd>Potencia (cuánto entrega a la vez) y energía (cuánto guarda). No se suman entre sí.</dd>
+    <dt>Duración</dt><dd>Horas que el sistema puede entregar su potencia nominal: MWh ÷ MW.</dd>
+    <dt>FPO</dt><dd>Fecha de puesta en operación.</dd>
+    <dt>SIN</dt><dd>Sistema Interconectado Nacional.</dd>
+    <dt>CND</dt><dd>Centro Nacional de Despacho, que opera XM.</dd>
+    <dt>STN / STR</dt><dd>Sistemas de Transmisión Nacional y Regional.</dd>
+  </dl></details>
+</div></section>
+<p class="in nota" style="padding-block:24px">Prototipo. Cifras y normas del respaldo publicado del 2026-10-29.</p>
+
+<div class="pal" role="group" aria-label="Paleta del prototipo">Paleta
+  <button data-t="tA" aria-pressed="false">A</button><button data-t="tB" aria-pressed="false">B</button><button data-t="tC" aria-pressed="true">C</button>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<script>
+{
+const CAPS=[["avance","Avance"],["donde","Dónde"],["tecnica","Datos técnicos"],["reglas","Reglas"],["movilidad","Movilidad"],["hoy","Hoy"]];
+const botones=CAPS.map((c,i)=>`<button data-go="${c[0]}">${i+1} · ${c[1]}</button>`).join('');
+document.querySelector('.caps').innerHTML=botones;
+document.getElementById('indice').innerHTML=botones;
+const pal=document.querySelectorAll('.pal button');
+pal.forEach(b=>b.addEventListener('click',()=>{document.body.className=b.dataset.t;pal.forEach(x=>x.setAttribute('aria-pressed',x===b));}));
+const toast=document.getElementById('toast');let tt;
+const avisar=d=>{toast.textContent=`En el sitio, este botón abre ${d}, la página de consulta con filtros y datos completos.`;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,3500);};
+document.querySelectorAll('[data-dest]').forEach(b=>b.addEventListener('click',()=>avisar(b.dataset.dest)));
+const fmt=(v,d=1)=>v.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
+// nombre, operador, estado, tecnología, FPO, servicio, kV, municipio, departamento, lat, lon, MW, MWh
+const P=[
+["BESS Termozipa","Enel-Emgesa","En operación","Li-ion",2021,"Regulación primaria de frecuencia",13.8,"Tocancipá","Cundinamarca",4.9653,-73.9128,7,3.9],
+["UPME STR 01-2021","Canadian Solar","Inactivo","Li-ion",2023,"Alivio de retrasos en proyectos de transmisión",null,"Barranquilla","Atlántico",10.9639,-74.7964,50,45],
+["Celsia Solar Palmira 2","Celsia","En operación","Li-ion",2024,"Inyección de energía en la noche",null,"Palmira","Valle del Cauca",3.5394,-76.3036,1,2],
+["Casa Alto de las Palmas","Azimut Energía","En operación","LFP",2025,"Maximización de autoconsumo PV y respaldo",null,"Medellín","Antioquia",6.246631,-75.581775,.015,.04],
+["La Martina","Erco","En operación","Li-ion",2025,"Inyección de energía en la noche",null,"Paratebueno","Cundinamarca",4.375,-73.2136,9,6.9],
+["Parque Solar Chenche","Erco","En operación","Li-ion",2026,"Inyección de energía en la noche",13.2,"Purificación","Tolima",3.856667,-74.9325,1,4.5],
+["Centro Comercial Ipiales","Azimut Energía","En construcción","LFP",2026,"Maximización de autoconsumo PV y respaldo",null,"Ipiales","Nariño",.827732,-77.646367,.107,.241],
+["Planta Guarne","Azimut Energía","Anunciado","LFP",2026,"Maximización de autoconsumo PV y respaldo",null,"Guarne","Antioquia",6.27787,-75.441612,.107,.241],
+["Pradera solar","Andina Solar","Anunciado","Li-ion",2027,"Suavizar fluctuaciones a corto plazo en la generación solar",115,"La Esperanza","Norte de Santander",7.6397,-73.3283,7,25],
+["Bosques Solares de los Llanos 8","Isagen","Anunciado","Li-ion",2030,"Mercado regulado a través de los contratos de largo plazo",115,"Villavicencio","Meta",4.142,-73.6266,81,315],
+["Parque solar andromeda","Celsia","Anunciado","Li-ion",2030,"Mercado regulado a través de los contratos de largo plazo",115,"Toluviejo","Sucre",9.4497,-75.4392,19,75]];
+const C={"En operación":"var(--op)","En construcción":"var(--plan)","Anunciado":"var(--plan)","Inactivo":"var(--off)"};
+const num=v=>v<1?fmt(v,3):fmt(v,1);
+// 1 · Tablero por etapa
+const ET=[["Anunciado","var(--plan)"],["En construcción","var(--plan)"],["En operación","var(--op)"],["Inactivo","var(--off)"]];
+document.getElementById('tablero').innerHTML=ET.map(e=>{const ps=P.filter(p=>p[2]===e[0]);return `<div class="etapa" style="--c:${e[1]}"><h3>${e[0]}<span>${ps.length}</span></h3><ul>${ps.map(p=>`<li><b>${p[0]}</b><span>${num(p[11])} MW · ${num(p[12])} MWh</span></li>`).join('')}</ul></div>`}).join('');
+const T=477.822;
+document.getElementById('bat').innerHTML=[['var(--op)',17.34],['var(--plan)',415.482],['var(--off)',45]].map(s=>`<div class="seg" style="width:${(s[1]/T*100).toFixed(2)}%;background:${s[0]}"></div>`).join('');
+// 2 · Mapa y ficha técnica
+const mapa=document.getElementById('mapa'),tec=document.getElementById('tec');
+mapa.insertAdjacentHTML('beforeend',P.map((p,i)=>{const s=Math.max(14,Math.sqrt(p[12])*3.2);return `<button class="dot" data-i="${i}" aria-label="${p[0]}" style="left:${(p[10]+79.02)/12.17*100}%;top:${(12.46-p[9])/16.69*100}%;width:${s}px;height:${s}px;background:${C[p[2]]}"></button>`}).join(''));
+const dots=[...mapa.querySelectorAll('.dot')];
+const ficha=i=>{const p=P[i];dots.forEach((d,j)=>d.classList.toggle('sel',j===i));
+ tec.innerHTML=`<h3>${p[0]}</h3><span class="est" style="background:${C[p[2]]};color:var(--ink)">${p[2]}</span><dl>
+ <div><dt>Operador</dt><dd>${p[1]}</dd></div><div><dt>Ubicación</dt><dd>${p[7]}, ${p[8]}</dd></div>
+ <div><dt>Potencia</dt><dd>${num(p[11])} MW</dd></div><div><dt>Energía</dt><dd>${num(p[12])} MWh</dd></div>
+ <div><dt>Duración</dt><dd>${fmt(p[12]/p[11],1)} h</dd></div><div><dt>Tecnología</dt><dd>${p[3]}</dd></div>
+ <div><dt>FPO</dt><dd>${p[4]}</dd></div><div><dt>Punto de conexión</dt><dd>${p[6]?fmt(p[6],1)+' kV':'Sin dato'}</dd></div>
+ <dd class="w"><span style="font-weight:400;opacity:.75">Servicio: </span>${p[5]}</dd></dl>`;};
+dots.forEach((d,i)=>d.addEventListener('click',()=>{fijo=true;ficha(i);}));
+let fijo=false;ficha(0);
+// 3 · Duración por año y usos
+const plot=document.getElementById('plot');
+let g='';for(let h=0;h<=5;h++)g+=`<div class="gl" style="bottom:${h/5*100}%"><span>${h} h</span></div>`;
+const off={6:-1.2,7:1.2};
+const etq={0:'Termozipa',1:'UPME STR 01-2021',5:'Chenche',9:'Bosques 8 y Andromeda'};
+P.forEach((p,i)=>{const x=(p[4]-2021)/9*100+(off[i]||0)+(i===10?1.2:0)-(i===9?1.2:0);const y=p[12]/p[11]/5*100;
+ g+=`<div class="pd" title="${p[0]}: ${fmt(p[12]/p[11],1)} h" style="left:${x}%;bottom:${y}%;background:${C[p[2]]}"></div>`;
+ if(etq[i])g+=`<div class="lb" style="left:${Math.min(x,70)}%;bottom:${y}%">${etq[i]}</div>`;});
+plot.innerHTML=g;
+document.getElementById('xt').innerHTML=[2021,2023,2025,2027,2030].map(y=>`<span>${y}</span>`).join('');
+const U=[["Inyección de energía en la noche",3],["Autoconsumo PV y respaldo",3],["Contratos de largo plazo (mercado regulado)",2],["Regulación primaria de frecuencia",1],["Suavizar fluctuaciones de la generación solar",1],["Alivio de retrasos en transmisión",1]];
+document.getElementById('usos').innerHTML=U.map(u=>`<div class="uso"><span>${u[0]}</span><b>${u[1]}</b><div class="tr"><div class="fl" style="width:${u[1]/3*100}%"></div></div></div>`).join('');
+// 4 · Hitos normativos (textos de la base del observatorio)
+const H=[
+ {a:"2014",n:"Ley 1715",e:"Congreso",est:"Modificada",rol:"El origen",r:"Ley que promueve las fuentes no convencionales de energía y los sistemas de almacenamiento de tales fuentes. Modificada por las Leyes 2099 de 2021 y 2294 de 2023.",x:"Su objeto incluye promover el desarrollo y la utilización de los sistemas de almacenamiento de las fuentes no convencionales de energía, principalmente las renovables, y su integración al mercado eléctrico y a las zonas no interconectadas.",ap:"Sector energético en general",u:"https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=57353",enc:"Abrió la puerta legal al almacenamiento junto a las energías renovables."},
+ {a:"2019",n:"Resolución CREG 098",e:"CREG",est:"Derogada",rol:"La primera regla",r:"Primera resolución que permitió instalar SAEB en el SIN para mitigar la falta o insuficiencia de redes de transporte. Fue derogada por el artículo 108 de la Resolución CREG 101 113 de 2026.",x:"La necesidad de un SAEB la identificaba un agente o la UPME. La UPME seleccionaba al adjudicatario mediante una invitación abierta y este recibía como remuneración el Ingreso Anual Esperado (IAE) que ofertó, pagado mensualmente por el LAC. El CND programaba la carga y la descarga, y el SAEB debía cumplir una eficiencia mínima. Con ella se adjudicó el SAEB del Atlántico (convocatoria UPME STR 01-2021).",ap:"Transmisores, operadores de red, UPME, CND y adjudicatarios de SAEB",u:"https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_0098_2019.htm",enc:"Fijó el primer mecanismo. Hoy está derogada y la reemplaza la CREG 101 113 de 2026."},
+ {a:"2026",n:"Decreto MME 393",e:"MME",est:"Vigente",rol:"La política",r:"Lineamientos de política pública para habilitar la incorporación y remuneración de los sistemas de almacenamiento de energía en el SIN y en las ZNI.",x:"Define qué es un sistema de almacenamiento de energía, el apilamiento de servicios y el arbitraje de energía. Enumera los servicios que puede prestar: desplazamiento de carga, servicios complementarios (regulación de frecuencia, control de tensión, arranque autónomo, aporte de inercia con grid-forming) y servicios para la red, como mitigar restricciones y gestionar congestiones. Es la política del Gobierno que orienta la regulación de la CREG.",ap:"Entidades públicas y privadas, agentes del Mercado de Energía Mayorista y agentes de las ZNI",u:"https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=275657",enc:"Orienta a la CREG: define qué servicios puede prestar un sistema de almacenamiento."},
+ {a:"2026",n:"Resolución CREG 101 113",e:"CREG",est:"Vigente",key:1,rol:"El marco vigente",r:"Marco vigente para incorporar SAEB al SIN: como activos de red, como SAEB independientes y en recursos de generación híbridos. Deroga la Resolución CREG 098 de 2019.",x:"Organiza los SAEB en tres títulos y un cuarto transversal. Con ella quedó derogado el Acuerdo CNO 1354 de 2020, que fijaba las condiciones técnicas de conexión de los SAEB de la Resolución 098.",ap:"Agentes interesados en implementar un SAEB conectado al SIN y agentes y entidades del sector que interactúan con estos sistemas",u:"https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_101-113_2026.htm",
+  tits:[["Título I · Activos de red","Identificación de la necesidad, selección del adjudicatario, Ingreso Anual Esperado, interventoría, calidad del servicio y carga y descarga operadas por el CND."],["Título II · SAEB independientes","Los servicios que pueden comercializar."],["Título III · Generación híbrida","SAEB dentro de recursos de generación híbridos."],["Título IV · Transversal","Asignación de capacidad de transporte, arranque autónomo y responsabilidades del agente que instala el SAEB."]]}
+];
+const ruta=document.getElementById('ruta'),fn=document.getElementById('ficha');
+ruta.innerHTML=H.map((h,i)=>`<button role="tab" id="hito${i}" aria-selected="false" aria-controls="ficha"><i>${h.a.slice(2)}</i><b>${h.rol}</b><span>${h.n}</span></button>`).join('');
+const show=i=>{const h=H[i];ruta.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));fn.setAttribute('aria-labelledby','hito'+i);
+ const lado=h.tits?h.tits.map(t=>`<div><b>${t[0]}</b>${t[1]}</div>`).join(''):`<div><b>Dónde encaja</b>${h.enc}</div>`;
+ fn.innerHTML=`<div><span class="chip">${h.e} · ${h.a}</span><span class="chip">${h.est}</span>${h.key?'<span class="chip key">Norma clave hoy</span>':''}<h3>${h.n} de ${h.a}</h3><p class="res">${h.r}</p><details open><summary>Entenderla mejor</summary><p>${h.x}</p><p class="t"><b>A quién aplica:</b> ${h.ap}</p></details><a class="of" href="${h.u}" target="_blank" rel="noopener">Leer el texto oficial ↗</a></div><div class="tits">${lado}</div>`;};
+ruta.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>show(i)));
+show(3);
+
+// Navegación y animación
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasG=!!(window.gsap&&window.ScrollTrigger);
+const pos={};
+const capBtns=[...document.querySelectorAll('.caps button')];
+const marcar=id=>capBtns.forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+const ir=id=>{const el=document.getElementById(id);if(!el)return;
+  const y=id==='top'?0:(pos[id]?pos[id].start+2:el.getBoundingClientRect().top+scrollY-56);
+  if(hasG&&window.ScrollToPlugin&&!reduce)gsap.to(window,{scrollTo:{y,autoKill:true},duration:.9,ease:'power2.inOut'});else window.scrollTo({top:y,behavior:reduce?'auto':'smooth'});};
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>ir(b.dataset.go)));
+const anio=document.getElementById('anio');
+if(hasG&&!reduce){
+  gsap.registerPlugin(ScrollTrigger);if(window.ScrollToPlugin)gsap.registerPlugin(ScrollToPlugin);
+  gsap.to('#prog',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+  gsap.from('.kpis div',{y:24,opacity:0,stagger:.1,duration:.7,ease:'power3.out',delay:.2});
+  const mm=gsap.matchMedia();
+  mm.add({d:'(min-width:900px) and (min-height:860px)',m:'(max-width:899px), (max-height:859px)'},ctx=>{
+    const pin=ctx.conditions.d;
+    gsap.timeline({scrollTrigger:{trigger:'#tablero',start:'top 80%',end:'bottom 60%',scrub:.5}})
+      .from('.etapa',{y:30,opacity:0,stagger:.2,duration:.6})
+      .from('.etapa li',{x:-16,opacity:0,stagger:.06,duration:.4},'<.2');
+    gsap.from('#bat .seg',{scaleX:0,transformOrigin:'0 50%',stagger:.3,scrollTrigger:{trigger:'#bat',start:'top 85%',end:'top 55%',scrub:.5}});
+    const st2=pin?{trigger:'#donde',start:'top top+=56',end:'+=1400',pin:true,scrub:.5}:{trigger:'#mapa',start:'top 75%',end:'bottom 50%',scrub:.5};
+    const t2=gsap.timeline({scrollTrigger:{...st2,onUpdate:s=>{const i=Math.min(P.length-1,Math.floor(s.progress*P.length));anio.textContent=P[i][4];if(!fijo)ficha(i);}}});
+    dots.forEach(d=>t2.from(d,{scale:0,opacity:0,duration:1}));
+    gsap.from('#plot .pd',{scale:0,stagger:.08,scrollTrigger:{trigger:'#plot',start:'top 80%',end:'bottom 60%',scrub:.5}});
+    gsap.from('#usos .fl',{scaleX:0,transformOrigin:'0 50%',stagger:.1,scrollTrigger:{trigger:'#usos',start:'top 85%',end:'bottom 60%',scrub:.5}});
+    gsap.from('#cmp .fl',{scaleX:0,transformOrigin:'0 50%',stagger:.4,scrollTrigger:{trigger:'#cmp',start:'top 85%',end:'top 45%',scrub:.5}});
+    gsap.utils.toArray('.head').forEach(h=>gsap.from(h.children,{y:40,opacity:0,stagger:.12,duration:.7,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 85%',toggleActions:'play none none reverse'}}));
+  });
+  CAPS.forEach(c=>{pos[c[0]]=ScrollTrigger.create({trigger:'#'+c[0],start:'top top+=57',end:'bottom top+=57',onToggle:s=>{if(s.isActive)marcar(c[0]);}});});
+  ScrollTrigger.create({trigger:'#top',start:'top top',end:'bottom top+=57',onToggle:s=>{if(s.isActive)marcar('');}});
+}else{
+  anio.textContent='2021–2030';
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)marcar(e.target.id);}),{rootMargin:'-50% 0px -50% 0px'});
+  CAPS.forEach(c=>io.observe(document.getElementById(c[0])));
+}
+}
+</script>
+</body>

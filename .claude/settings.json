@@ -4,9 +4,8 @@
       "Bash(python scripts/validar_datos.py*)",
       "Bash(python -m unittest*)",
       "Read(datos/**)",
-      "Read(sitio/**)",
-      "Edit(datos/**)",
-      "Edit(sitio/**)"
+      "Read(archivo/**)",
+      "Edit(datos/**)"
     ],
     "deny": [
       "Read(**/.env)",

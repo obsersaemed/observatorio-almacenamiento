@@ -24,3 +24,4 @@ documento aprobado por el usuario.
 | 006 | [Gráficas de implementación](006-graficas-implementacion/) | Terminada | 8/8 tareas; E2E limpio 12/12 (2026-10-22) |
 | 007 | [Rediseño de la interfaz](007-rediseno-ui/) | Terminada | 25/25 tareas; E2E limpio 42/42 (2026-10-27); publicada en main el 2026-10-27 |
 | 008 | [Almacenamiento detrás del medidor](008-detras-del-medidor/) | Publicada | Aprobada por el usuario y publicada el 2026-10-27; E2E final pendiente |
+| 009 | [Recorrido guiado e identidad nueva](009-recorrido-guiado/) | Brainstorm | Borrador en revisión del equipo; prototipo en `web/public/recorrido.html` (2026-12-01) |

@@ -4,7 +4,7 @@ __pycache__/
 .env
 credenciales*.json
 .claude/settings.local.json
-Vehiculos/data/raw/
+archivo/Vehiculos/data/raw/
 
 # Estado local de la CLI de Supabase (vínculo con el proyecto)
 supabase/.temp/

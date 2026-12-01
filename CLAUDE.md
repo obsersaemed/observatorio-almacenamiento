@@ -9,8 +9,7 @@ archivo.
 
 ## Decisiones tomadas (2026-10-19)
 
-- **Sitio único** en `sitio/`, autónomo (sin dependencias de fuera de esa carpeta),
-  para poder migrarlo a TEJ sin rehacerlo.
+- **Sitio único**, hoy la app Next.js de `web/` (el prototipo estático `sitio/` quedó en `archivo/`).
 - **Alcance: solo SAEB** (baterías). No se incluyen bombeo, hidrógeno ni almacenamiento térmico.
 - **Vehículos eléctricos** forma parte del MVP.
 - **Entrega del MVP: 2026-10-27.**
@@ -40,10 +39,10 @@ para lectores que no son abogados.
 
 | Sección | Carpeta | Datos | Base existente |
 |---|---|---|---|
-| Implementación en el país | `sitio/mapa/` | `datos/proyectos.csv` | `Mapa/` (Leaflet + OSM) |
-| Vehículos eléctricos | `sitio/vehiculos/` | `Vehiculos/` (pipeline) | `Vehiculos/dashboard/` |
-| Evolución normativa | `sitio/normativa/` | `datos/normativa.csv` | — |
-| Noticias | `sitio/noticias/` | `datos/noticias.csv` | — |
+| Implementación en el país | `web/src/app/mapa/` | `datos/proyectos.csv` | `archivo/Mapa/` (Leaflet + OSM) |
+| Vehículos eléctricos | `web/src/app/vehiculos/` | `datos/vehiculos_*.csv` | `archivo/Vehiculos/dashboard/` |
+| Evolución normativa | `web/src/app/normativa/` | `datos/normativa.csv` | — |
+| Noticias | `web/src/app/noticias/` | `datos/noticias.csv` | — |
 
 **Implementación en el país** (brainstorm 002 aprobado el 2026-10-21): mapa + tabla con
 los mismos filtros (estado, departamento, municipio, servicios = `Tipo uso/conexión` como
@@ -106,15 +105,15 @@ specs/            Una carpeta por funcionalidad: brainstorm.md, spec.md, plan.md
 .claude/agents/   e2e-limpio.md (probador independiente)
 .claude/workflows/ sdd-implementar.js, sdd-revisar.js
 datos/            Fuente única de verdad del sitio (CSV + esquemas.json)
-sitio/            Sitio estático publicable (GitHub Pages); assets/ds = design system TEJ
+web/             App Next.js publicada en Vercel; public/recorrido.html = prototipo de la spec 009
 scripts/          validar_datos.py (validador) y hook_validar.py (hook de Claude Code)
 pruebas/          Pruebas unittest del validador
 .claude/          settings.json (permisos + hook), skills/, launch.json
 BITACORA.md       Decisiones y hallazgos por sesión
-Mapa/ BESS/ Vehiculos/ "Obs vehiculos/"   Trabajo previo: se reutiliza y se migra a sitio/
+archivo/         Trabajo previo (sitio/, Mapa/, BESS/, Vehiculos/, "Obs vehiculos/", PDF): solo consulta
 ```
 
-`datos/proyectos.csv` reemplaza a `Mapa/proyectos.csv`, que queda como legado. Los
+`datos/proyectos.csv` reemplaza a `archivo/Mapa/proyectos.csv`, que queda como legado. Los
 datos de `datos/` provienen de la Google Sheet **`Base de datos SAEB`** (id
 `1-XpWEXUFK8AOappezQaiXFFJldqgq50pkfijhBCdvTA`). Las correcciones se hacen primero allá.
 
@@ -139,7 +138,7 @@ Servidor local: `sitio` (puerto 8768) en `.claude/launch.json`.
 App web (cuando exista `web/`, se define en la spec 001): `npm test` (Vitest, unitarias
 y de componentes), `npx playwright test` (E2E) y `npm run dev` (servidor local).
 Entorno local (2026-10-19): Node.js 24.20.0 LTS, npm 11.19.0, GitHub CLI 2.102.0,
-Git, Python 3.12.10 con las dependencias de `Vehiculos/requirements.txt` y Chromium de
+Git, Python 3.12.10 con las dependencias de `archivo/Vehiculos/requirements.txt` y Chromium de
 Playwright. Supabase y Vercel se usan con `npx supabase …` y `npx vercel …`, sin
 instalación global. **No hay Docker** y el equipo tiene 3,4 GB de RAM, así que Supabase
 local no es viable: las pruebas usan el segundo proyecto gratuito de Supabase ("pruebas").
@@ -167,8 +166,9 @@ Claude los recibe y debe resolverlos o reportarlos.
   descarga CSV. La tarjeta del mapa no muestra los enlaces de fuente (decisión del 2026-10-21).
 - Columnas: agregar o renombrar una columna exige actualizar a la vez
   `datos/esquemas.json`, el CSV y la página que lo lee (las páginas leen por posición).
-- Visual: usar los tokens semánticos de `sitio/assets/ds/` (`--brand`, `--surface-header`,
-  etc.; design system TEJ, Raleway), no colores escritos a mano.
+- Visual: usar los tokens semánticos de `web/src/styles/tokens/` (copiados de `archivo/sitio/assets/ds/`; `--brand`, `--surface-header`,
+  etc.; design system TEJ, Raleway), no colores escritos a mano. La spec 009 (en
+  brainstorm) propone una identidad nueva: paleta «Del sol a la noche» con Manrope.
   El mapa usa OpenStreetMap. No usar los datos de ejemplo del design system como reales.
 - Reutilizar lo existente antes de crear algo nuevo. No agregar librerías fuera del
   stack aprobado en "Arquitectura" sin aprobación del usuario. Python solo con la
@@ -188,7 +188,7 @@ Claude los recibe y debe resolverlos o reportarlos.
   duplicadas y referencias cruzadas. Además: revisar cada página en el navegador
   (consola sin errores, ancho de móvil).
 - **Despliegue**: Vercel Hobby conectado al repositorio personal de GitHub (por crear).
-  `sitio/` (HTML plano) queda como prototipo; la app Next.js lo reemplaza.
+  `archivo/sitio/` (HTML plano) quedó como prototipo; la app Next.js lo reemplaza.
 
 ## Cronograma (MVP al 2026-10-27)
 
