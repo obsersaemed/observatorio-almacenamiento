@@ -584,17 +584,17 @@ if(hasG){
   CAPS.forEach(c=>ScrollTrigger.create({trigger:'#'+c[0],start:'top 45%',end:'bottom 45%',onToggle:s=>{if(s.isActive)marcar(c[0]);}}));
   ScrollTrigger.create({trigger:'#top',start:'top top',end:'bottom 45%',onToggle:s=>{if(s.isActive)marcar('');}});
   // Portada: entrada al cargar
-  gsap.from('.kpis div',{y:24,opacity:0,stagger:.1,duration:.7,ease:'power3.out',delay:.2});
+  gsap.from('.kpis div',{y:24,opacity:0,stagger:.22,duration:1.2,ease:'power2.out',delay:.4});
   // Cifras que suben hasta su valor exacto (el texto final se restaura tal cual, formato es-CO)
   const contar=(el,opts)=>{const txt=el.textContent,m=txt.match(/^([\d.]+(?:,(\d+))?)(.*)$/);if(!m)return;
     const dec=m[2]?m[2].length:0,val=parseFloat(m[1].replace(/\./g,'').replace(',','.')),o={v:0};
     return gsap.to(o,{v:val,ease:opts.scrollTrigger?'none':'power2.out',...opts,onUpdate:()=>{el.textContent=o.v>=val?txt:fmt(o.v,dec)+m[3];},onComplete:()=>{el.textContent=txt;}});};
-  document.querySelectorAll('.kpis strong').forEach((el,k)=>contar(el,{duration:1.4,delay:.25+k*.1}));
+  document.querySelectorAll('.kpis strong').forEach((el,k)=>contar(el,{duration:2.8,delay:.5+k*.22}));
   // Portada: el mapa de fondo se desplaza más lento (parallax) y el indicio se desvanece al bajar
   gsap.to('.hero .map',{yPercent:14,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   gsap.to('.baja span',{y:6,duration:.9,repeat:-1,yoyo:true,ease:'sine.inOut'});
   gsap.to('.baja',{opacity:0,ease:'none',scrollTrigger:{start:0,end:120,scrub:true}});
-  gsap.from('.plan-r li',{x:30,opacity:0,stagger:.08,duration:.6,ease:'power3.out',delay:.4});
+  gsap.from('.plan-r li',{x:30,opacity:0,stagger:.16,duration:1,ease:'power2.out',delay:.9});
   // Entradas suaves (títulos y bloques secundarios): se reproducen completas una vez
   const al=(trigger,start='top 80%')=>({scrollTrigger:{trigger,start,toggleActions:'play none none none'}});
   // Scrub para lo que narra: empieza al asomar y TERMINA con el elemento aún completo en pantalla
@@ -618,7 +618,7 @@ if(hasG){
   ScrollTrigger.create({trigger:'#carga',start:'top bottom',end:'bottom top',onToggle:s=>[rayos,halo,flujo].forEach(a=>s.isActive?a.play():a.pause())});
   // 1 · La batería se llena con el scroll
   const pctEl=document.getElementById('pct'),cnt={v:0};
-  gsap.timeline({scrollTrigger:sc('#carga','top 88%','center 55%'),defaults:{ease:'none'}})
+  gsap.timeline({scrollTrigger:{trigger:'#carga',start:'top 95%',end:'center 55%',scrub:1.6},defaults:{ease:'none'}})
     .from('.sol',{scale:.3,opacity:0,rotate:-120,duration:.5})
     .from('.flujo',{scaleX:0,transformOrigin:'0 50%',duration:.3})
     .from('#bat .seg.op',{scaleX:0,transformOrigin:'0 50%',duration:.6})
