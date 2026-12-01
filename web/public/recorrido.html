@@ -34,6 +34,18 @@ abbr{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
 @media(min-width:1000px){.hero .gut{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;column-gap:clamp(32px,4vw,64px)}}
 .hero .map{position:absolute;right:-4%;top:-10%;height:120%;aspect-ratio:781/1040;pointer-events:none}
 .hero .map img{width:100%;height:100%;filter:invert(1);opacity:.08}
+/* Indicio de «sigue bajando»: solo donde la portada tiene aire abajo; desaparece al scrollear */
+.baja{display:none;position:absolute;left:50%;bottom:clamp(10px,2.2svh,22px);transform:translateX(-50%);background:none;border:0;color:inherit;font-size:13px;font-weight:700;letter-spacing:.04em;opacity:.7;cursor:pointer;align-items:center;gap:8px;white-space:nowrap}
+.baja span{display:inline-block}
+@media(min-width:1000px) and (min-height:720px){.baja{display:inline-flex}}
+.vbig{font-variant-numeric:tabular-nums}
+/* Titulares que se revelan por palabras (solo con animación) */
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.wd>span{display:inline-block}
+/* Ruta normativa: línea que se dibuja y hitos que se encienden con el scroll */
+.ruta .rl{position:absolute;left:12.5%;right:12.5%;top:22px;height:3px;background:var(--brand);transform-origin:0 50%;pointer-events:none}
+.pinta .ruta button:not(.lit) i{opacity:.35;transform:scale(.82)}
+.ruta i{transition:opacity .35s,transform .35s,background .25s,box-shadow .25s}
 .hero h1{font-size:clamp(32px,min(5.4vw,7.6svh),72px);max-width:14ch}
 .hero .sub{font-size:clamp(16px,2.4svh,19px);max-width:44ch;opacity:.9;margin:clamp(10px,2svh,18px) 0 0}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:clamp(14px,3.4svh,32px);background:rgba(255,255,255,.22);border-block:1px solid rgba(255,255,255,.22)}
@@ -241,11 +253,41 @@ main{display:block}
 .cmp strong{font-family:var(--disp);white-space:nowrap}
 @media(max-width:600px){.cmp .row{grid-template-columns:minmax(0,1fr) auto}.cmp .tr{grid-column:1/-1;grid-row:2}}
 /* 6 · Hoy y cierre */
-.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px;margin-top:24px}
-.news article{background:var(--bg);border-radius:16px;padding:18px;border-top:6px solid var(--op)}
-.news time{font-size:14px;opacity:.75}
-.news h3{font-size:19px;margin-top:6px;line-height:1.2}
-.news p{font-size:14px;margin:10px 0 0;opacity:.75}
+/* 6 · Noticias: destacada + línea de tiempo deslizable */
+.nw{display:grid;gap:clamp(20px,3svh,32px);margin-top:clamp(18px,3svh,28px)}
+.nw-dest{position:relative;background:var(--bg);border-radius:22px;padding:clamp(20px,3vw,36px);display:grid;gap:14px 40px;overflow:hidden;border-left:8px solid var(--op)}
+@media(min-width:900px){.nw-dest{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end}}
+.nw-dest .nw-meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;grid-column:1/-1}
+.nw-badge{background:var(--op);color:#fff;font-weight:800;font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.nw-dest h3{font-size:clamp(23px,2.6vw,34px);line-height:1.15;max-width:30ch}
+.nw-dest .nw-res{font-size:17px;margin:0;opacity:.85;max-width:60ch}
+.nw-dest .nw-side{display:grid;gap:14px;justify-items:start}
+.nw-medio{font-weight:700;font-size:14px;opacity:.8}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--plan) 30%,var(--bg));white-space:nowrap}
+.nw-a{display:inline-flex;align-items:center;gap:6px;font-weight:800;text-decoration:none;font-size:15px;border-bottom:2px solid var(--op);padding-bottom:2px}
+.nw-a:hover{color:var(--op)}
+.nw-dest .nw-a{display:inline-block;text-wrap:balance;line-height:1.3;background:var(--brand);color:var(--on-brand);border:0;border-radius:12px;padding:11px 16px}
+.nw-dest .nw-a:hover{color:var(--on-brand);background:color-mix(in srgb,var(--brand) 85%,var(--op))}
+.nw-head{display:flex;align-items:end;justify-content:space-between;gap:12px}
+.nw-head h3{font-size:20px}
+.nw-head small{display:block;font-family:var(--text);font-weight:600;font-size:13px;letter-spacing:0;opacity:.7;margin-top:4px}
+.nw-nav{display:flex;gap:8px;flex:none}
+.nw-nav button{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;background:none;cursor:pointer;font-size:18px;font-weight:800}
+.nw-nav button:disabled{opacity:.3;cursor:default}
+.nw-nav button:not(:disabled):hover{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.nw-track{isolation:isolate;list-style:none;margin:14px 0 0;padding:30px 2px 12px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,calc((100% - 3*16px)/3.25));gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:2px;scrollbar-width:thin;position:relative;border-radius:4px}
+.nw-track:focus-visible{outline:3px solid var(--op);outline-offset:4px}
+@media(max-width:640px){.nw-track{grid-auto-columns:82%}}
+.nw-c{scroll-snap-align:start;position:relative;background:var(--bg);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+/* La línea de tiempo: un punto por noticia unido por un trazo sobre las tarjetas */
+.nw-c::after{content:"";position:absolute;left:18px;top:-21px;width:12px;height:12px;border-radius:50%;background:var(--op);box-shadow:0 0 0 4px color-mix(in srgb,var(--op) 22%,transparent)}
+.nw-c::before{content:"";position:absolute;left:18px;right:-16px;top:-16px;height:2px;background:color-mix(in srgb,currentColor 22%,transparent)}
+.nw-c:last-child::before{right:0}
+.nw-c time{font-size:13.5px;font-weight:700;opacity:.75}
+.nw-c h4{margin:0;font-family:var(--disp);font-size:17px;line-height:1.25;letter-spacing:-.01em}
+.nw-c .nw-a{margin-top:auto;align-self:flex-start}
+.nw-c .chips{margin-bottom:10px}
 .fin{display:grid;gap:32px}
 @media(min-width:900px){.fin{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .btn{display:inline-block;background:var(--acc);color:var(--on-acc);font-weight:800;padding:14px 22px;border-radius:12px;text-decoration:none;margin-top:20px}
@@ -279,7 +321,7 @@ main{display:block}
     <p class="act">Datos actualizados al 29 de octubre de 2026.</p>
   </div>
   <nav class="plan-r" aria-label="El recorrido"><h2>El recorrido · 6 pasos</h2><ol id="planr"></ol></nav>
-</div></section>
+</div><button class="baja" data-go="avance" aria-label="Empezar el recorrido">Desliza para empezar <span aria-hidden="true">↓</span></button></section>
 
 <div class="shell">
 <div class="stepper-w"><nav class="stepper" id="stepper" aria-label="Capítulos"><div class="pasos"><div class="riel"></div><div class="lleno" id="lleno"></div><ol id="steps"></ol></div><div class="actual" id="actual" aria-live="polite"></div></nav></div>
@@ -363,10 +405,13 @@ main{display:block}
 <section class="ch p-day" id="hoy">
   <div class="kick"><i><span>6</span></i>Lo más reciente</div>
   <h2>Lo que está pasando en el sector</h2>
-  <div class="news">
-    <article><time>21 de octubre de 2026</time><h3>MinAmbiente propone agilizar la instalación de baterías para almacenar energía de cara a El Niño</h3><p>Ministerio de Ambiente y Desarrollo Sostenible</p></article>
-    <article><time>8 de octubre de 2026</time><h3>Celsia acelera su apuesta por BESS en Colombia: «Nuestra meta es llegar a 1 GWh en los próximos cinco años»</h3><p>Energía Estratégica</p></article>
-    <article><time>25 de agosto de 2026</time><h3>Baterías ganan espacio en Colombia ante presión sobre la red y riesgo de racionamiento eléctrico para 2026-2027</h3><p>Portafolio</p></article>
+  <div class="nw">
+    <article class="nw-dest" id="nwDest"></article>
+    <div class="nw-tl">
+      <div class="nw-head"><h3>Antes <small>De la más reciente a la más antigua</small></h3>
+        <div class="nw-nav"><button type="button" id="nwPrev" aria-label="Noticias más recientes" aria-controls="nwTrack">←</button><button type="button" id="nwNext" aria-label="Noticias más antiguas" aria-controls="nwTrack">→</button></div></div>
+      <ol class="nw-track" id="nwTrack" tabindex="0" aria-label="Noticias anteriores, de la más reciente a la más antigua. Usa las flechas para recorrerlas"></ol>
+    </div>
   </div>
   <div class="pie"><a class="explorar" href="/noticias">Todas las noticias ↗</a><button class="sig" data-go="top">Volver al inicio ↑</button></div>
 </section>
@@ -403,6 +448,33 @@ document.querySelectorAll('a.explorar,a.btn').forEach(a=>{a.href=SITIO+a.getAttr
 const CAPS=[["avance","Avance","5 de 11 ya operan"],["donde","Dónde están","9 departamentos"],["tecnica","Datos técnicos","De menos de 1 h a 4 h"],["reglas","Reglas","CREG 101 113 de 2026"],["movilidad","Movilidad","2.426,5 MWh en vehículos"],["hoy","Hoy","Noticias del sector"]];
 document.getElementById('steps').insertAdjacentHTML('beforeend',CAPS.map((c,i)=>`<li><button class="st" data-go="${c[0]}"><i>${i+1}</i><span><b>${c[1]}</b><small>${c[2]}</small></span></button></li>`).join(''));
 document.getElementById('planr').innerHTML=CAPS.map((c,i)=>`<li><button data-go="${c[0]}"><i>${i+1}</i><span><b>${c[1]}</b><small>${c[2]}</small></span><em>→</em></button></li>`).join('');
+const N=[
+ ["2026-10-21", "MinAmbiente propone agilizar la instalación de baterías para almacenar energía de cara a El Niño", "Ministerio de Ambiente y Desarrollo Sostenible", "https://www.minambiente.gov.co/minambiente-propone-agilizar-la-instalacion-de-baterias-para-almacenar-energia-de-cara-a-el-nino/", "MinAmbiente publicará para comentarios un proyecto de resolución para instalar baterías en proyectos de generación y transmisión sin modificar la licencia ambiental, cuando se ubiquen en áreas ya autorizadas. Lo plantea como una medida frente al posible fenómeno de El Niño.", ["ambiental", "licenciamiento", "El Niño"]],
+ ["2026-10-08", "Celsia acelera su apuesta por BESS en Colombia: \"Nuestra meta es llegar a 1 GWh en los próximos cinco años\"", "Energía Estratégica", "https://www.energiaestrategica.com/es/notes/celsia-acelera-su-apuesta-por-bess-en-colombia-nuestra-meta-es-llegar-a-1-gwh-en-los-proximos-cinco-anos", "Celsia busca llegar a 1 GWh de almacenamiento en cinco años. En la subasta de largo plazo obtuvo 75 MWh en el producto solar con almacenamiento y planea vender otros 125 MWh con contratos bilaterales.", ["empresas", "Celsia", "subasta"]],
+ ["2026-08-25", "Baterías ganan espacio en Colombia ante presión sobre la red y riesgo de racionamiento eléctrico para 2026-2027", "Portafolio", "https://www.portafolio.co/energia/baterias-ganan-espacio-en-colombia-ante-presion-sobre-la-red-y-riesgo-de-racionamiento-electrico-para-2026-501149", "Empresas con alto consumo evalúan combinar baterías y energía solar ante la presión prevista sobre la red a finales de 2026 y comienzos de 2027. La nota recoge ofertas de almacenamiento bajo modelos de pago por servicio.", ["mercado", "empresas", "confiabilidad"]],
+ ["2026-07-29", "Colombia asegura casi 1.000 MW de energía solar y almacenamiento con baterías para blindar su seguridad energética", "El Tiempo", "https://www.eltiempo.com/economia/sectores/colombia-asegura-casi-1-000-mw-de-energia-solar-y-almacenamiento-con-baterias-para-blindar-su-seguridad-energetica-3574834", "La subasta cerró con unos 995 MW de generación solar y cerca de 100 MW de almacenamiento con baterías, la primera vez que un proceso de este tipo incluye almacenamiento a gran escala.", ["subasta", "MME"]],
+ ["2026-07-28", "Gobierno inició la subasta de energías limpias con proyectos de baterías y energía solar", "La República", "https://www.larepublica.co/economia/gobierno-inicio-la-subasta-de-energias-limpias-con-proyectos-de-baterias-y-energia-solar-4446021", "En la primera jornada de la subasta de energía limpia del Ministerio de Minas y Energía se asignaron cerca de 100 MW de almacenamiento con baterías junto con unos 270 MW solares, con contratos de 15 años desde 2030.", ["subasta", "MME"]],
+ ["2026-06-28", "Colombia ya tiene vía libre para almacenar energía solar y eólica con baterías", "El Heraldo", "https://www.elheraldo.co/economia/2026/06/28/colombia-ya-tiene-via-libre-para-almacenar-energia-solar-y-eolica-con-baterias/", "Con la nueva regulación de la CREG, la energía solar y eólica producida de día podrá guardarse en baterías y entregarse cuando sube la demanda. La nota recuerda que en el Caribe la generación solar ya cubre buena parte de la demanda en algunas horas.", ["regulación", "solar", "Caribe"]],
+ ["2026-06-19", "Colombia da primer paso para incorporar baterías al sistema eléctrico con nueva regulación de la CREG", "Portafolio", "https://www.portafolio.co/economia/gobierno/colombia-da-primer-paso-para-incorporar-baterias-al-sistema-electrico-con-nueva-regulacion-de-la-creg-496566", "La CREG expidió la resolución que permite integrar baterías al SIN de tres formas: como activos de la red, asociadas a plantas de generación y como sistemas independientes. La norma se apoya en el Decreto 393 de 2026.", ["regulación", "CREG"]],
+ ["2026-04-15", "Colombia lanza decreto clave que regula los sistemas BESS: \"Es el habilitador que faltaba\"", "Energía Estratégica", "https://energiaestrategica.com/energiaestrategica/es/notes/colombia-lanza-decreto-clave-que-regula-los-sistemas-bess-es-el-habilitador-que-faltaba", "El Decreto 0393 de 2026 fija los lineamientos para integrar el almacenamiento de energía en el SIN y en las zonas no interconectadas, y da a la CREG un plazo máximo de 12 meses para definir cómo se remunera.", ["política pública", "decreto"]],
+ ["2025-09-22", "Gobierno da luz verde a regulación de baterías para reducir tarifas y fortalecer la transición energética", "Ministerio de Minas y Energía", "https://www.minenergia.gov.co/es/sala-de-prensa/noticias-index/gobierno-da-luz-verde-regulacion-baterias-para-reducir-tarifas-fortalecer-transicion-energetica/", "La CREG aprobó para comentarios el proyecto de resolución con el marco regulatorio de los sistemas de almacenamiento con baterías. El Gobierno lo presenta como una forma de respaldar las renovables, reducir costos asociados a las térmicas y estabilizar la red.", ["regulación", "CREG", "consulta"]],
+];
+// 6 · Noticias (respaldo/noticias.csv, textual; ordenadas de la más reciente a la más antigua)
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fecha=f=>{const [a,m,d]=f.split('-').map(Number);return `${d} de ${MES[m-1]} de ${a}`;};
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const chips=e=>`<div class="chips" aria-label="Etiquetas">${e.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;
+const leerNota=n=>`<a class="nw-a" href="${esc(n[3])}" target="_blank" rel="noopener">Leer en ${esc(n[2])}&nbsp;↗</a>`;
+{const n=N[0];document.getElementById('nwDest').innerHTML=`<div class="nw-meta"><span class="nw-badge">Más reciente</span><time datetime="${n[0]}">${fecha(n[0])}</time></div>
+ <div><h3>${esc(n[1])}</h3><p class="nw-res" style="margin-top:12px">${esc(n[4])}</p></div><div class="nw-side"><span class="nw-medio">${esc(n[2])}</span>${chips(n[5])}<a class="nw-a" href="${esc(n[3])}" target="_blank" rel="noopener">Leer la nota completa&nbsp;↗</a></div>`;}
+const track=document.getElementById('nwTrack');
+track.innerHTML=N.slice(1).map(n=>`<li class="nw-c"><time datetime="${n[0]}">${fecha(n[0])}</time><h4>${esc(n[1])}</h4>${chips(n[5])}${leerNota(n)}</li>`).join('');
+const nwPrev=document.getElementById('nwPrev'),nwNext=document.getElementById('nwNext');
+const nwEstado=()=>{const max=track.scrollWidth-track.clientWidth;nwPrev.disabled=track.scrollLeft<=4;nwNext.disabled=track.scrollLeft>=max-4;};
+const paso=()=>{const c=track.querySelector('.nw-c');return c?c.offsetWidth+16:300;};
+nwPrev.addEventListener('click',()=>track.scrollBy({left:-paso(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+nwNext.addEventListener('click',()=>track.scrollBy({left:paso(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+track.addEventListener('scroll',nwEstado,{passive:true});addEventListener('resize',nwEstado);nwEstado();
 const pal=document.querySelectorAll('.pal button');
 pal.forEach(b=>b.addEventListener('click',()=>{document.body.className=b.dataset.t;pal.forEach(x=>x.setAttribute('aria-pressed',x===b));}));
 const fmt=(v,d=1)=>v.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -483,8 +555,8 @@ const H=[
   tits:[["Título I · Activos de red","Identificación de la necesidad, selección del adjudicatario, Ingreso Anual Esperado, interventoría, calidad del servicio y carga y descarga operadas por el CND."],["Título II · SAEB independientes","Los servicios que pueden comercializar."],["Título III · Generación híbrida","SAEB dentro de recursos de generación híbridos."],["Título IV · Transversal","Asignación de capacidad de transporte, arranque autónomo y responsabilidades del agente que instala el SAEB."]]}
 ];
 const ruta=document.getElementById('ruta'),fn=document.getElementById('ficha');
-ruta.innerHTML=H.map((h,i)=>`<button role="tab" id="hito${i}" aria-selected="false" aria-controls="ficha"><i>${h.a.slice(2)}</i><b>${h.rol}</b><span>${h.n}</span></button>`).join('');
-const show=i=>{const h=H[i];ruta.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));fn.setAttribute('aria-labelledby','hito'+i);
+ruta.innerHTML='<span class="rl" aria-hidden="true"></span>'+H.map((h,i)=>`<button role="tab" id="hito${i}" aria-selected="false" aria-controls="ficha"><i>${h.a.slice(2)}</i><b>${h.rol}</b><span>${h.n}</span></button>`).join('');
+const show=i=>{const h=H[i];ruta.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);if(j===i)b.classList.add('lit');});fn.setAttribute('aria-labelledby','hito'+i);
  const lado=h.tits?h.tits.map(t=>`<div><b>${t[0]}</b>${t[1]}</div>`).join(''):`<div><b>Dónde encaja</b>${h.enc}</div>`;
  fn.innerHTML=`<div><span class="chip">${h.e} · ${h.a}</span><span class="chip">${h.est}</span>${h.key?'<span class="chip key">Norma clave hoy</span>':''}<h3>${h.n} de ${h.a}</h3><p class="res">${h.r}</p><details open><summary>Entenderla mejor</summary><p>${h.x}</p><p class="t"><b>A quién aplica:</b> ${h.ap}</p></details><a class="of" href="${h.u}" target="_blank" rel="noopener">Leer el texto oficial ↗</a></div><div class="tits">${lado}</div>`;};
 ruta.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>show(i)));
@@ -513,6 +585,15 @@ if(hasG){
   ScrollTrigger.create({trigger:'#top',start:'top top',end:'bottom 45%',onToggle:s=>{if(s.isActive)marcar('');}});
   // Portada: entrada al cargar
   gsap.from('.kpis div',{y:24,opacity:0,stagger:.1,duration:.7,ease:'power3.out',delay:.2});
+  // Cifras que suben hasta su valor exacto (el texto final se restaura tal cual, formato es-CO)
+  const contar=(el,opts)=>{const txt=el.textContent,m=txt.match(/^([\d.]+(?:,(\d+))?)(.*)$/);if(!m)return;
+    const dec=m[2]?m[2].length:0,val=parseFloat(m[1].replace(/\./g,'').replace(',','.')),o={v:0};
+    return gsap.to(o,{v:val,ease:opts.scrollTrigger?'none':'power2.out',...opts,onUpdate:()=>{el.textContent=o.v>=val?txt:fmt(o.v,dec)+m[3];},onComplete:()=>{el.textContent=txt;}});};
+  document.querySelectorAll('.kpis strong').forEach((el,k)=>contar(el,{duration:1.4,delay:.25+k*.1}));
+  // Portada: el mapa de fondo se desplaza más lento (parallax) y el indicio se desvanece al bajar
+  gsap.to('.hero .map',{yPercent:14,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.baja span',{y:6,duration:.9,repeat:-1,yoyo:true,ease:'sine.inOut'});
+  gsap.to('.baja',{opacity:0,ease:'none',scrollTrigger:{start:0,end:120,scrub:true}});
   gsap.from('.plan-r li',{x:30,opacity:0,stagger:.08,duration:.6,ease:'power3.out',delay:.4});
   // Entradas suaves (títulos y bloques secundarios): se reproducen completas una vez
   const al=(trigger,start='top 80%')=>({scrollTrigger:{trigger,start,toggleActions:'play none none none'}});
@@ -521,7 +602,13 @@ if(hasG){
   gsap.utils.toArray('.ch').forEach(s=>{
     const kl=s.querySelector('.kl');
     if(kl)gsap.fromTo(kl,{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{trigger:s,start:'top 80%',end:'top 30%',scrub:.5}});
-    gsap.from(s.querySelectorAll(':scope > .kick, :scope > h2, :scope > .lede, :scope > div > h2'),{y:28,opacity:0,stagger:.12,duration:.7,ease:'power3.out',...al(s,'top 78%')});
+    const h2=s.querySelector(':scope > h2, :scope > div > h2');
+    if(h2&&!h2.children.length){const t=h2.textContent;h2.setAttribute('aria-label',t);
+      h2.innerHTML=t.replace(/ %/g,'\u00a0%').split(' ').map(w=>`<span class="wd" aria-hidden="true"><span>${w}</span></span>`).join(' ');}
+    const tl=gsap.timeline(al(s,'top 78%'));
+    tl.from(s.querySelectorAll(':scope > .kick'),{y:16,opacity:0,duration:.5,ease:'power3.out'})
+      .from(s.querySelectorAll('.wd>span'),{yPercent:105,duration:.6,stagger:.035,ease:'power3.out'},'-=.3')
+      .from(s.querySelectorAll(':scope > .lede'),{y:16,opacity:0,duration:.5,ease:'power3.out'},'-=.35');
   });
   // 1 · Ambiente del sol (bucle solo mientras se ve)
   const rayos=gsap.to('.sol .rayos',{rotate:360,duration:18,ease:'none',repeat:-1,paused:true});
@@ -542,7 +629,10 @@ if(hasG){
     .from('#bat .seg.off',{opacity:0,x:-24,duration:.4})
     .from('.bat-t div:nth-child(3)',{y:14,opacity:0,duration:.3},'<')
     .to({},{duration:.15});
-  gsap.from('.etapa',{y:24,opacity:0,stagger:.1,duration:.5,ease:'power2.out',...al('#tablero','top 88%')});
+  // Tablero: las columnas entran en orden de etapa y sus proyectos «avanzan» desde la izquierda
+  const tlE=gsap.timeline(al('#tablero','top 85%'));
+  gsap.utils.toArray('.etapa').forEach((e,k)=>{tlE.from(e,{y:20,opacity:0,duration:.45,ease:'power2.out'},k*.18)
+    .from(e.querySelectorAll('li'),{x:-28,opacity:0,stagger:.07,duration:.4,ease:'power2.out'},k*.18+.15);});
   // 2 · Mapa: el scroll mueve el año; si la persona toca un año, un punto o «Ver año por año», manda su elección
   const split=document.querySelector('#donde .split');
   let lastY=ANIOS[0];
@@ -571,13 +661,23 @@ if(hasG){
   tl3.to({},{duration:.3});
   gsap.from('#usos .fl',{scaleX:0,transformOrigin:'0 50%',stagger:.15,ease:'none',scrollTrigger:sc('#usos','top 88%','center 55%')});
   // 4 · Reglas
-  gsap.from('#ruta button',{y:16,opacity:0,stagger:.1,duration:.4,...al('#ruta','top 88%')});
+  // La línea se dibuja con el scroll y enciende cada hito al pasar; las pestañas siguen clicables
+  const hitos=[...ruta.querySelectorAll('button')];
+  gsap.fromTo('#ruta .rl',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{...sc('#ruta','top 88%','top 45%'),
+    onUpdate:s=>hitos.forEach((b,k)=>{if(s.progress>=k/3-.02||b.getAttribute('aria-selected')==='true')b.classList.add('lit');else b.classList.remove('lit');})}});
+  gsap.from('#ficha',{y:24,opacity:0,duration:.6,ease:'power2.out',...al('#ficha','top 85%')});
+  // 5 · Movilidad: la cifra sube con el scroll y termina exacta en 45.346
+  contar(document.querySelector('.vbig'),{scrollTrigger:sc('.vbig','top 90%','center 55%')});
   // 5 · Movilidad: primero la barra de los SAEB, luego la de vehículos
   gsap.timeline({scrollTrigger:sc('#cmp','top 88%','center 55%'),defaults:{ease:'none'}})
     .from('#cmp .row:nth-child(1) .fl',{scaleX:0,transformOrigin:'0 50%',duration:.3})
     .from('#cmp .row:nth-child(2) .fl',{scaleX:0,transformOrigin:'0 50%',duration:1.2})
     .from('#cmp strong',{opacity:0,stagger:.2,duration:.3},'<.4');
-  gsap.from('.news article',{y:24,opacity:0,stagger:.1,duration:.5,...al('.news','top 88%')});
+  // 6 · Noticias: la destacada entra con un barrido de color; la línea de tiempo se despliega tarjeta por tarjeta
+  gsap.timeline(al('#nwDest','top 85%'))
+    .from('#nwDest',{clipPath:'inset(0 100% 0 0 round 22px)',duration:.8,ease:'power3.inOut'})
+    .from('#nwDest > *',{y:16,opacity:0,stagger:.1,duration:.5,ease:'power2.out'},'-=.3');
+  gsap.from('#nwTrack .nw-c',{x:60,opacity:0,stagger:.08,duration:.6,ease:'power3.out',...al('#nwTrack','top 88%')});
   // Cambio de capítulo: el fondo y el texto de la página transicionan al color propio de cada capítulo
   const secs=gsap.utils.toArray('.ch');
   const VAR={'p-day':['--day','--ink'],'p-light':['--card','--ink'],'p-dark':['--brand','--on-brand'],'p-paper':['#ffffff','--ink'],'p-acc':['--acc','--on-acc']};
