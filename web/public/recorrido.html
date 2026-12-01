@@ -75,18 +75,39 @@ abbr{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
 .etapa li span{white-space:nowrap;opacity:.8}
 @media(max-width:899px){.tablero{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.tablero{grid-template-columns:minmax(0,1fr)}}
-.bat{display:flex;align-items:center;gap:8px;margin-top:40px}
-.bat-b{flex:1;display:flex;gap:4px;height:72px;border:4px solid currentColor;border-radius:14px;padding:5px}
-.bat-c{width:12px;height:40%;background:currentColor;border-radius:0 6px 6px 0}
-.seg{height:100%;border-radius:6px;min-width:8px}
-.bat-t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;margin-top:10px;font-size:15px}
-.bat-t b{font-family:var(--disp);font-size:22px}
+.carga{margin-top:44px;background:var(--bg);border-radius:20px;padding:clamp(18px,3vw,32px);display:grid;gap:22px}
+.carga-top{display:flex;align-items:center;gap:clamp(14px,3vw,28px)}
+.sol{width:clamp(64px,9vw,104px);flex:none;overflow:visible}
+.sol .nuc{fill:var(--plan)}
+.sol .halo{fill:var(--plan);opacity:.25;transform-origin:50px 50px}
+.sol .rayos{stroke:var(--plan);stroke-width:6;stroke-linecap:round;transform-origin:50px 50px}
+.flujo{flex:1;height:6px;position:relative;border-radius:3px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 18px)}
+.flujo i{position:absolute;top:50%;left:0;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--op);opacity:0}
+.pct{font-family:var(--disp);font-weight:800;font-size:clamp(52px,8vw,104px);line-height:.9;letter-spacing:-.04em;color:var(--op);white-space:nowrap;text-align:right}
+.pct small{font-size:.45em}
+.pct-t{font-size:15px;text-align:right;max-width:16em;margin-left:auto}
+.bat{display:flex;align-items:center;gap:6px}
+.bat-b{flex:1;display:flex;height:clamp(64px,9vw,92px);border:4px solid var(--ink);border-radius:16px;padding:6px;gap:3px;overflow:hidden}
+.bat-c{width:14px;height:42%;background:var(--ink);border-radius:0 6px 6px 0}
+.seg{height:100%;border-radius:8px;min-width:10px;position:relative;overflow:hidden}
+.seg.op{background:var(--op)}
+.seg.op::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-100%);animation:brillo 2.6s ease-in-out infinite}
+@keyframes brillo{to{transform:translateX(100%)}}
+.seg.plan{background:repeating-linear-gradient(135deg,var(--plan) 0 10px,color-mix(in srgb,var(--plan) 45%,transparent) 10px 20px)}
+.seg.off{background:repeating-linear-gradient(135deg,var(--off) 0 4px,transparent 4px 9px);border:2px solid var(--off)}
+.bat-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;font-size:15px}
+.bat-t div{border-left:6px solid var(--c);padding-left:10px}
+.bat-t b{display:block;font-family:var(--disp);font-size:clamp(20px,2.4vw,26px)}
+@media(max-width:600px){.bat-t{grid-template-columns:minmax(0,1fr)}.flujo{display:none}.carga-top{justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){.seg.op::after{animation:none}}
 .ley{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;margin-top:14px}
 .ley i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 /* 2 · Dónde */
 .split{display:grid;gap:32px;align-items:start;margin-top:36px}
 @media(min-width:900px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.mapa{position:relative;aspect-ratio:781/1040;max-height:calc(100vh - 120px);max-width:calc((100vh - 120px)*.75);margin-inline:auto;width:100%}
+.mapa{position:relative;aspect-ratio:781/1040;max-height:calc(100svh - 110px);max-width:calc((100svh - 110px)*.75);margin-inline:auto;width:100%}
+@media(max-width:899px){.mapa{order:-1;max-height:70svh;max-width:calc(70svh*.75)}}
+.donde-l{display:grid;align-content:start}
 .mapa img{width:100%;height:100%;opacity:.5}
 .dot{position:absolute;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--bg);padding:0;cursor:pointer}
 .dot.sel{outline:3px solid var(--ink);outline-offset:2px}
@@ -186,16 +207,27 @@ abbr{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
 <section class="ch p-day" id="avance"><div class="in">
   <div class="head"><div class="num">1</div><div><div class="kick">Cómo avanzan los proyectos</div><h2>Cinco proyectos ya operan, pero son solo el 3,6 % de la energía identificada</h2></div></div>
   <div class="tablero" id="tablero"></div>
-  <div class="bat"><div class="bat-b" id="bat"></div><div class="bat-c"></div></div>
-  <div class="bat-t"><span><b>17,3 MWh</b> en operación</span><span><b>415,5 MWh</b> anunciados o en construcción</span><span><b>45,0 MWh</b> inactivos</span></div>
+  <figure class="carga" id="carga" aria-label="De 477,8 MWh identificados, 17,3 MWh están en operación (3,6 %), 415,5 MWh anunciados o en construcción y 45,0 MWh inactivos" style="margin-inline:0">
+    <div class="carga-top" aria-hidden="true">
+      <svg class="sol" viewBox="0 0 100 100"><circle class="halo" cx="50" cy="50" r="46"/><g class="rayos"><path d="M50 4v12M50 84v12M4 50h12M84 50h12M17.5 17.5l8.5 8.5M74 74l8.5 8.5M17.5 82.5l8.5-8.5M74 26l8.5-8.5"/></g><circle class="nuc" cx="50" cy="50" r="22"/></svg>
+      <div class="flujo"><i></i><i></i><i></i></div>
+      <div><div class="pct"><span id="pct">3,6</span><small> %</small></div><div class="pct-t">de la energía identificada ya está en operación</div></div>
+    </div>
+    <div class="bat" aria-hidden="true"><div class="bat-b" id="bat"></div><div class="bat-c"></div></div>
+    <div class="bat-t">
+      <div style="--c:var(--op)"><b>17,3 MWh</b>en operación</div>
+      <div style="--c:var(--plan)"><b>415,5 MWh</b>anunciados o en construcción</div>
+      <div style="--c:var(--off)"><b>45,0 MWh</b>inactivos</div>
+    </div>
+  </figure>
   <p class="nota">Los dos proyectos más grandes, Bosques Solares de los Llanos 8 y Parque Solar Andromeda, suman 390 MWh y tienen <abbr title="Fecha de puesta en operación">FPO</abbr> en 2030.</p>
   <button class="mas" data-dest="/mapa">Ver el inventario completo →</button>
 </div></section>
 
 <section class="ch p-light" id="donde"><div class="in">
   <div class="head"><div class="num">2</div><div><div class="kick">Dónde están</div><h2>Once proyectos en nueve departamentos, de Nariño al Atlántico</h2></div></div>
-  <div class="split">
-    <div>
+  <div class="split" id="split">
+    <div class="donde-l">
       <div class="anio" id="anio">2021</div>
       <div class="ley"><span><i style="background:var(--op)"></i>En operación</span><span><i style="background:var(--plan)"></i>Anunciado o en construcción</span><span><i style="background:var(--off)"></i>Inactivo</span></div>
       <div class="tec" id="tec" aria-live="polite"></div>
@@ -303,7 +335,7 @@ const num=v=>v<1?fmt(v,3):fmt(v,1);
 const ET=[["Anunciado","var(--plan)"],["En construcción","var(--plan)"],["En operación","var(--op)"],["Inactivo","var(--off)"]];
 document.getElementById('tablero').innerHTML=ET.map(e=>{const ps=P.filter(p=>p[2]===e[0]);return `<div class="etapa" style="--c:${e[1]}"><h3>${e[0]}<span>${ps.length}</span></h3><ul>${ps.map(p=>`<li><b>${p[0]}</b><span>${num(p[11])} MW · ${num(p[12])} MWh</span></li>`).join('')}</ul></div>`}).join('');
 const T=477.822;
-document.getElementById('bat').innerHTML=[['var(--op)',17.34],['var(--plan)',415.482],['var(--off)',45]].map(s=>`<div class="seg" style="width:${(s[1]/T*100).toFixed(2)}%;background:${s[0]}"></div>`).join('');
+document.getElementById('bat').innerHTML=[['op',17.34],['plan',415.482],['off',45]].map(s=>`<div class="seg ${s[0]}" style="width:${(s[1]/T*100).toFixed(2)}%"></div>`).join('');
 // 2 · Mapa y ficha técnica
 const mapa=document.getElementById('mapa'),tec=document.getElementById('tec');
 mapa.insertAdjacentHTML('beforeend',P.map((p,i)=>{const s=Math.max(14,Math.sqrt(p[12])*3.2);return `<button class="dot" data-i="${i}" aria-label="${p[0]}" style="left:${(p[10]+79.02)/12.17*100}%;top:${(12.46-p[9])/16.69*100}%;width:${s}px;height:${s}px;background:${C[p[2]]}"></button>`}).join(''));
@@ -324,7 +356,7 @@ const off={6:-1.2,7:1.2};
 const etq={0:'Termozipa',1:'UPME STR 01-2021',5:'Chenche',9:'Bosques 8 y Andromeda'};
 P.forEach((p,i)=>{const x=(p[4]-2021)/9*100+(off[i]||0)+(i===10?1.2:0)-(i===9?1.2:0);const y=p[12]/p[11]/5*100;
  g+=`<div class="pd" title="${p[0]}: ${fmt(p[12]/p[11],1)} h" style="left:${x}%;bottom:${y}%;background:${C[p[2]]}"></div>`;
- if(etq[i])g+=`<div class="lb" style="left:${Math.min(x,70)}%;bottom:${y}%">${etq[i]}</div>`;});
+ if(etq[i])g+=`<div class="lb" style="left:${x}%;bottom:${y}%;${x>55?'transform:translate(calc(-100% - 12px),50%)':''}">${etq[i]}</div>`;});
 plot.innerHTML=g;
 document.getElementById('xt').innerHTML=[2021,2023,2025,2027,2030].map(y=>`<span>${y}</span>`).join('');
 const U=[["Inyección de energía en la noche",3],["Autoconsumo PV y respaldo",3],["Contratos de largo plazo (mercado regulado)",2],["Regulación primaria de frecuencia",1],["Suavizar fluctuaciones de la generación solar",1],["Alivio de retrasos en transmisión",1]];
@@ -361,15 +393,40 @@ if(hasG&&!reduce){
   gsap.to('#prog',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
   gsap.from('.kpis div',{y:24,opacity:0,stagger:.1,duration:.7,ease:'power3.out',delay:.2});
   const mm=gsap.matchMedia();
-  mm.add({d:'(min-width:900px) and (min-height:860px)',m:'(max-width:899px), (max-height:859px)'},ctx=>{
+  // Ambiente del sol: solo corre mientras la batería está en pantalla
+  const rayos=gsap.to('.sol .rayos',{rotate:360,duration:18,ease:'none',repeat:-1,paused:true});
+  const halo=gsap.to('.sol .halo',{scale:1.15,opacity:.45,duration:1.4,yoyo:true,repeat:-1,ease:'sine.inOut',paused:true});
+  const flujo=gsap.timeline({repeat:-1,paused:true});
+  gsap.utils.toArray('.flujo i').forEach((p,k)=>flujo.to(p,{keyframes:{left:['0%','calc(100% - 12px)'],opacity:[0,1,1,0]},duration:1.8,ease:'none'},k*.6));
+  ScrollTrigger.create({trigger:'#carga',start:'top bottom',end:'bottom top',onToggle:s=>[rayos,halo,flujo].forEach(a=>s.isActive?a.play():a.pause())});
+  const pctEl=document.getElementById('pct');
+  mm.add({d:'(min-width:900px) and (min-height:680px)',m:'(max-width:899px), (max-height:679px)'},ctx=>{
     const pin=ctx.conditions.d;
     gsap.timeline({scrollTrigger:{trigger:'#tablero',start:'top 80%',end:'bottom 60%',scrub:.5}})
       .from('.etapa',{y:30,opacity:0,stagger:.2,duration:.6})
       .from('.etapa li',{x:-16,opacity:0,stagger:.06,duration:.4},'<.2');
-    gsap.from('#bat .seg',{scaleX:0,transformOrigin:'0 50%',stagger:.3,scrollTrigger:{trigger:'#bat',start:'top 85%',end:'top 55%',scrub:.5}});
-    const st2=pin?{trigger:'#donde',start:'top top+=56',end:'+=1400',pin:true,scrub:.5}:{trigger:'#mapa',start:'top 75%',end:'bottom 50%',scrub:.5};
-    const t2=gsap.timeline({scrollTrigger:{...st2,onUpdate:s=>{const i=Math.min(P.length-1,Math.floor(s.progress*P.length));anio.textContent=P[i][4];if(!fijo)ficha(i);}}});
-    dots.forEach(d=>t2.from(d,{scale:0,opacity:0,duration:1}));
+    // Llenado: el sol carga la parte en operación, luego aparece lo que falta
+    const cnt={v:0};
+    gsap.timeline({scrollTrigger:{trigger:'#carga',start:'top 85%',end:'bottom 65%',scrub:.6}})
+      .from('.sol',{scale:.3,opacity:0,rotate:-120,duration:.8,ease:'back.out(2)'})
+      .from('.flujo',{scaleX:0,transformOrigin:'0 50%',duration:.5})
+      .from('#bat .seg.op',{scaleX:0,transformOrigin:'0 50%',duration:1})
+      .fromTo(cnt,{v:0},{v:3.63,duration:1,ease:'none',onUpdate:()=>{pctEl.textContent=fmt(cnt.v,1);}},'<')
+      .from('.bat-t div:nth-child(1)',{y:16,opacity:0,duration:.4},'<.5')
+      .from('#bat .seg.plan',{clipPath:'inset(0 100% 0 0)',duration:1.6,ease:'none'})
+      .from('.bat-t div:nth-child(2)',{y:16,opacity:0,duration:.4},'<.8')
+      .from('#bat .seg.off',{opacity:0,x:-24,duration:.5})
+      .from('.bat-t div:nth-child(3)',{y:16,opacity:0,duration:.4},'<');
+    if(pin){
+      // Escritorio: el mapa queda fijo y avanza por año de FPO
+      const t2=gsap.timeline({scrollTrigger:{trigger:'#split',start:'top top+=72',end:'+=1400',pin:true,scrub:.5,
+        onUpdate:s=>{const i=Math.min(P.length-1,Math.floor(s.progress*P.length));anio.textContent=P[i][4];if(!fijo)ficha(i);}}});
+      dots.forEach(d=>t2.from(d,{scale:0,opacity:0,duration:1}));
+    }else{
+      // Celular o pantalla baja: los puntos aparecen solos al llegar al mapa
+      const t2=gsap.timeline({scrollTrigger:{trigger:'#mapa',start:'top 70%',toggleActions:'play none none none'}});
+      dots.forEach((d,i)=>t2.from(d,{scale:0,opacity:0,duration:.35,ease:'back.out(3)',onStart:()=>{anio.textContent=P[i][4];}},i*.18));
+    }
     gsap.from('#plot .pd',{scale:0,stagger:.08,scrollTrigger:{trigger:'#plot',start:'top 80%',end:'bottom 60%',scrub:.5}});
     gsap.from('#usos .fl',{scaleX:0,transformOrigin:'0 50%',stagger:.1,scrollTrigger:{trigger:'#usos',start:'top 85%',end:'bottom 60%',scrub:.5}});
     gsap.from('#cmp .fl',{scaleX:0,transformOrigin:'0 50%',stagger:.4,scrollTrigger:{trigger:'#cmp',start:'top 85%',end:'top 45%',scrub:.5}});
