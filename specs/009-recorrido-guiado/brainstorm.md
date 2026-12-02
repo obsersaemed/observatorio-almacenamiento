@@ -22,7 +22,7 @@ Colombia** (capacidad instalada, ubicaciones, datos técnicos) y qué reglas los
 
 Convertir el inicio en un **recorrido por capítulos** que la plataforma guía con el
 scroll (GSAP + ScrollTrigger, ya en el stack aprobado). Las páginas actuales (`/mapa`,
-`/vehiculos`, `/normativa`, `/noticias`) se mantienen como consulta a fondo, y cada
+`/vehiculos`, `/normativa`, `/noticias`) se mantienen como consulta a fondo (y se rediseñan, ver «Alcance»), y cada
 capítulo termina con un botón «Explorar» hacia la suya.
 
 | # | Capítulo | Qué cuenta | Datos |
@@ -54,6 +54,40 @@ actualizar la regla visual de `CLAUDE.md` al aprobar.
 - Español de Colombia con coma decimal.
 - Respeta `prefers-reduced-motion`: sin animación, el contenido se lee completo.
 
+## Alcance: qué pasa con las páginas actuales
+
+Propuesta (a confirmar con el equipo):
+
+1. **El inicio actual se elimina y el recorrido lo reemplaza en `/`.** No se mantienen
+   dos portadas: `web/src/components/inicio.tsx` (gráfica de crecimiento, tarjetas, KPI y
+   noticias) sale, y lo que valga la pena de ahí queda dentro de los capítulos. El
+   prototipo `web/public/recorrido.html` se borra cuando el recorrido esté en la app.
+2. **Las páginas de consulta también se rediseñan**: `/mapa`, `/vehiculos`, `/normativa`,
+   `/noticias` y `/aportar` conservan sus funciones (filtros, tablas, descargas,
+   formulario), pero pasan a la identidad nueva para que el salto desde el recorrido no
+   se sienta como otro sitio:
+   - Paleta C y Manrope en lugar de los tokens TEJ (cambia `web/src/styles/`).
+   - Encabezado común con la píldora de capítulos o un enlace claro de vuelta al
+     recorrido.
+   - Cada página con el color de su capítulo (por ejemplo `/mapa` lavanda, `/normativa`
+     blanco, `/vehiculos` ámbar) y el mismo lenguaje de tarjetas, chips y botones.
+   - `/noticias` reutiliza el diseño del capítulo Hoy: destacada más línea de tiempo,
+     con la lista completa.
+   - Animaciones solo de entrada y suaves; en estas páginas se consulta, no se narra.
+3. **`/admin` no cambia** en esta spec (solo la usa el editor).
+
+Orden sugerido para la spec y el plan:
+
+| Fase | Qué | Por qué primero |
+|---|---|---|
+| A | Tokens de la identidad nueva y componentes base (encabezado, botones, chips, tarjetas) | Todo lo demás los usa |
+| B | Recorrido en `/` con datos reales de Supabase, reemplazando el inicio | Es lo que el equipo ya vio en el prototipo |
+| C | Rediseño de `/mapa`, `/normativa`, `/noticias`, `/vehiculos` y `/aportar` | Mantener coherencia; funciones ya probadas, cambia la presentación |
+| D | E2E en varios altos de pantalla, movimiento reducido y LCP | Cierre y publicación |
+
+Si el equipo prefiere ir por partes, las fases A y B pueden ser la 009 y la C una spec
+aparte (010), siempre que se publiquen juntas para que el sitio no quede con dos estilos.
+
 ## Riesgos y preguntas abiertas
 
 - **Alto de pantalla:** en el prototipo el capítulo del mapa se fija al hacer scroll y
@@ -63,4 +97,3 @@ actualizar la regla visual de `CLAUDE.md` al aprobar.
   bloquear la primera pintura.
 - **Hitos normativos:** confirmar que los cuatro elegidos (Ley 1715 de 2014, CREG 098 de
   2019, Decreto MME 393 de 2026 y CREG 101 113 de 2026 como clave) son los correctos.
-- ¿El recorrido reemplaza el inicio o vive en una ruta propia mientras se valida?
